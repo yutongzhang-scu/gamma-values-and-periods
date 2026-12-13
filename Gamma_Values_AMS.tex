@@ -1,0 +1,957 @@
+% Standalone article. Compile twice with pdfLaTeX.
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,microtype}
+\usepackage[hidelinks,pdfauthor={Yutong Zhang and Yaoran Yang},
+ pdftitle={Gamma values and the ring of periods}]{hyperref}
+\setlength{\emergencystretch}{1.5em}
+\righthyphenmin=3
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\aq}{\overline{\mathbb Q}}
+\newcommand{\calG}{\mathcal G}
+\newcommand{\dR}{\mathrm{dR}}
+\newcommand{\et}{\mathrm{\acute et}}
+\newcommand{\isalg}{\mathrel{\sim_k}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\DeclareMathOperator{\Frac}{Frac}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\trdeg}{trdeg}
+\DeclareMathOperator{\Gr}{Gr}
+\DeclareMathOperator{\acl}{acl}
+\DeclareMathOperator{\GL}{GL}
+\numberwithin{equation}{section}
+\begin{document}
+\title[Gamma values and the ring of periods]{Gamma values and the ring of periods\\
+ \normalfont\footnotesize Rational arguments, effective periods and the period field}
+\author{Yutong Zhang}
+\author{Yaoran Yang}
+\address{School of Mathematics, Sichuan University, Chengdu 610064, China}
+\date{December 13, 2026}
+\subjclass[2020]{Primary 11J91, Secondary 11J85}
+\keywords{Gamma values, algebraic independence, Kontsevich--Zagier periods,
+CM periods, transcendence degree}
+\begin{abstract}
+Let $\PP$ be the ring of Kontsevich--Zagier periods, $F$ its fraction
+field and $k=\aq$. For $N\ge3$ let $K_N$ be the field generated over
+$k$ by $\pi$ and all $\Gamma(a/N)$ with $1\le a<N$, including
+unreduced fractions. Assuming the period orbit theorem in the
+December 2026 preprint of OpenAI, we determine the elements of $F$ and of $\PP$ algebraic
+over $K_N$. In $F$ they form a purely transcendental extension of $k$
+of transcendence degree $1+\varphi(N)/2$. In $\PP$ they form a ring
+isomorphic to the semigroup algebra over $k$ of the nonnegative
+integer-valued functions $w$ on
+$(\Z/N\Z)^\times$ for which $w(h)+w(-h)$ is constant.
+The proof uses Hodge--Tate cocharacters to separate the weights of
+Gamma monomials. Under the same hypothesis, the periods algebraic
+over $k(\pi)$ form $k[\pi]$. In particular $1/\pi\notin\PP$, and
+$[F(\Gamma(a/N)):F]=N$ for $0<a<N$ with $\gcd(a,N)=1$.
+Unconditionally, a classical Gamma product of denominator $14$
+disproves the coprime-numerator version of a conjecture of Gun,
+Murty and Rath.
+\end{abstract}
+\maketitle
+
+\section{Two questions about periods}
+
+Put $k=\aq\subset\C$. A complex number is a period if its real and
+imaginary parts are absolutely convergent integrals of rational
+functions with rational coefficients over semialgebraic sets defined
+over $\Q$. Write $\PP$ for the ring of these numbers and $F=\Frac(\PP)$.
+In particular $k\subset\PP$ and $\pi\in\PP$. Immediately after
+Problem~3, Kontsevich and Zagier \cite{KZ} singled out $1/\pi$ and
+$e$ as candidates for explicit nonperiods. We have $1/\pi\in F$.
+Under the comparison hypotheses of \cite[Proposition~8.1]{LL},
+Long and Le Blanc prove that $e$ is transcendental over $F$.
+
+Consider Gamma values at rational arguments \cite{FresanTalk}.
+The beta integral and the reflection formula give
+\[
+ \Gamma(1/3)^3=(2\pi/\sqrt3)B(1/3,1/3)\in\PP .
+\]
+Under the orbit hypothesis \textup{(O)}, the positive cube root
+$\Gamma(1/3)$ lies outside $F$. In fact, Theorem~\ref{first} gives
+$[F(\Gamma(1/3)):F]=3$.
+
+We take the orbit inclusion \textup{(O)} of Section~\ref{orbit}
+as a hypothesis. It is the assertion of \cite[Theorem~7.3]{OAI},
+which lies outside the scope of the Comparator statements listed
+in \cite{scope}. Only the result on units in Section~\ref{units}
+also requires the upper bound \textup{(U)}.
+Write $\mu_N$ for the group of $N$th roots of unity and $\acl(L)$ for the algebraic closure of a subfield $L$ inside $\C$.
+
+\begin{theorem}\label{first}
+Assume \textup{(O)}. Then
+\[
+ \PP\cap\acl(k(\pi))=k[\pi],\qquad F\cap\acl(k(\pi))=k(\pi).
+\]
+In particular $1/\pi$ is not a period and $\sqrt\pi$ is not a quotient
+of periods. For $0<a<N$ with $\gcd(a,N)=1$,
+\[
+   [F(\Gamma(a/N)):F]=N.
+\]
+The extension of $F$ obtained by adjoining all $\Gamma(x)$ with
+$x\in\Q\setminus\Z_{\le0}$ is Galois with group
+$\varprojlim_{N\ge2}\mu_N$, where for $N\mid M$ the transition map
+$\mu_M\to\mu_N$ is $\zeta\mapsto\zeta^{M/N}$.
+\end{theorem}
+
+Fix $N\ge3$. Put $U_N=(\Z/N\Z)^\times$ and, for $1\le a<N$, set
+\[
+ \gamma_a=\Gamma(a/N),\qquad w_a(h)=1-\{ha/N\}\quad(h\in U_N).
+\]
+Braces denote the fractional part. Write
+$K_N=k(\pi,\gamma_1,\ldots,\gamma_{N-1})$. For $b,m_a\in\Q$ set
+\begin{equation}\label{profile}
+ A=\pi^b\prod_{a=1}^{N-1}\gamma_a^{m_a},
+ \qquad w_A=b\mathbf1+\sum_{a=1}^{N-1}m_aw_a .
+\end{equation}
+Here $\mathbf1$ is the constant function with value one. For rational
+powers we take the positive real values. Other choices multiply
+$A$ by a root of unity.
+We initially attach $w_A$ to the expression \eqref{profile}.
+Define the lattice $D_N$ and its submonoid $D_N^+$ by
+\[
+ D_N=\{w\in\Z^{U_N}: w(h)+w(-h)\text{ is independent of }h\},
+ \qquad D_N^+=D_N\cap\Z_{\ge0}^{U_N}.
+\]
+
+\begin{theorem}\label{main}
+Assume \textup{(O)}. Each $w\in D_N$ has a representative $c_w$ of the form
+\eqref{profile} with $w_{c_w}=w$. The representatives can be chosen
+multiplicatively in $w$. With such a choice,
+\begin{align}
+ F\cap\acl(K_N)&=k(c_w:w\in D_N),\label{field}\\
+ \PP\cap\acl(K_N)&=\bigoplus_{w\in D_N^+} k\,c_w .\label{ring}
+\end{align}
+The field in \eqref{field} is purely transcendental over $k$ of
+transcendence degree $1+\varphi(N)/2$. The ring in \eqref{ring}
+is isomorphic to $k[D_N^+]$.
+For every expression in \eqref{profile},
+\begin{align*}
+ A\in F &\ \Longleftrightarrow\ w_A(h)\in\Z\quad(h\in U_N),\\
+ A\in\PP &\ \Longleftrightarrow\ w_A(h)\in\Z_{\ge0}\quad(h\in U_N).
+\end{align*}
+For integral $b,m_a$ the integrality test reduces to
+$\sum_a a m_a\equiv0\pmod N$.
+\end{theorem}
+
+For $N=3$ the weights of $\Gamma(1/3)^3$ are $2,1$. Dividing by
+$\pi$ gives a period of weights $1,0$. Dividing by $\pi^2$ gives
+weights $0,-1$, so under \textup{(O)} the quotient belongs to
+$F\setminus\PP$.
+
+Under the CM case of \textup{(O)}, Long and Le Blanc
+\cite[Proposition~9.1]{LL} give an algebraicity criterion for Gamma
+monomials and prove their linear independence over $k$ when their
+weights are pairwise distinct. Our convention for the weights
+amounts to replacing their index $h$ by $-h$.
+See also the classical work of Rohrlich \cite{Gross}, Koblitz and
+Ogus \cite{KO}, and the discussion of the Rohrlich--Lang conjecture in
+\cite{Wald}. The integrals representing a period in \eqref{ring},
+or the numerator and denominator of a quotient in \eqref{field},
+may come from varieties unrelated to the Gamma values.
+We put these integrals and finitely many CM periods in a single
+period matrix. The substitutions of Section~\ref{orbit} preserve
+algebraic relations over $k$, send periods to polynomials, and
+multiply the chosen CM periods by monomials. The exponents of
+these monomials give the two membership criteria.
+
+\section{Coprime numerators and transcendence degree}\label{coprime}
+
+Gun, Murty and Rath \cite[Conjecture~3.3]{GMR} conjectured that
+$\Q(\pi,\gamma_a:a\in U_N)$ has transcendence degree $1+\varphi(N)/2$
+over $\Q$. Extending the base field to $k$ does not change the
+transcendence degree. The counterexample at $N=14$ and the upper bound in
+Proposition~\ref{rank} are unconditional. Chatterjee and Dhillon
+\cite{Ch} give counterexamples to related conjectures on linear
+independence of logarithms of Gamma values.
+
+\begin{proposition}\label{fourteen}
+For $N=14$ one has \cite{Carlton,Nij}
+\[
+ \Gamma(1/14)\Gamma(9/14)\Gamma(11/14)=4\pi^{3/2}.
+\]
+Consequently the field generated by $\pi$ and all Gamma values at
+reduced fractions of denominator $14$ in $(0,1)$ has transcendence
+degree at most three. The prediction in \cite[Conjecture~3.3]{GMR}
+is four.
+\end{proposition}
+\begin{proof}
+Following Carlton \cite{Carlton}, multiply Legendre's duplication formula
+\[
+ \Gamma(x)\Gamma(x+1/2)=2^{1-2x}\sqrt\pi\,\Gamma(2x)
+\]
+for $x=1/14,9/14,11/14$. The exponent of $2$ is
+$3-2(1+9+11)/14=0$. The factor multiplying $\pi^{3/2}$ is
+\[
+ \frac{\Gamma(1/7)\Gamma(9/7)\Gamma(11/7)}
+      {\Gamma(4/7)\Gamma(8/7)\Gamma(9/7)}=4
+\]
+by the recurrence. The complementary numerators $13,5,3$ give no
+additional transcendence by reflection, since their sine factors are
+algebraic. The four remaining generators satisfy the nontrivial
+relation $(\gamma_1\gamma_9\gamma_{11})^2-16\pi^3=0$.
+\end{proof}
+
+For a character $\chi$ of $U_N$, let $\chi^*$ be the primitive
+Dirichlet character of conductor $f_\chi$ inducing $\chi$. Put
+\[
+ r_N=1+\#\{\chi:\chi(-1)=-1,\ 
+ \chi^*(p)\ne 1\text{ for every prime }p\mid N,\ p\nmid f_\chi\}.
+\]
+\begin{proposition}\label{rank}
+For $N\ge3$ one has
+$\trdeg_k k(\pi,\gamma_a:a\in U_N)\le r_N$.
+Under \textup{(O)} equality holds, and
+$\trdeg_k K_N=1+\varphi(N)/2$.
+\end{proposition}
+\begin{proof}
+For $a\in U_N$ the columns $w_a$ are the translates of $w_1$.
+Since $w_a(h)+w_a(-h)=1$, each $w_a-\tfrac12\mathbf1$ is odd.
+Thus the columns and $\mathbf1$ span a subspace of the direct sum
+of the constant and odd subspaces. For an odd character $\chi$,
+the Fourier coefficient of $w_1$ in the convention of summing
+against $\chi$ is
+\[
+ \sum_{h\in U_N}\chi(h)w_1(h)
+ = L(0,\chi)
+ = L(0,\chi^*)\prod_{\substack{p\mid N\\p\nmid f_\chi}}
+      (1-\chi^*(p)).
+\]
+The first identity follows from $\zeta(0,x)=\tfrac12-x$ and
+$\sum_{h\in U_N}\chi(h)=0$. The functional equation and
+$L(1,\overline{\chi^*})\ne0$ give $L(0,\chi^*)\ne0$.
+By character orthogonality the $\chi^{-1}$-line occurs in the span
+of the translates precisely when this sum is nonzero. Counting
+these lines together with the constant line gives rank $r_N$ over
+$\C$, hence also over $\Q$.
+
+For each odd $\chi$, reduction $U_N\to U_{f_\chi}$ is surjective
+with fibres of size $\varphi(N)/\varphi(f_\chi)$. Consequently
+\[
+ \sum_{h\in U_N}\chi(h)w_{N/f_\chi}(h)
+  =\frac{\varphi(N)}{\varphi(f_\chi)}L(0,\chi^*)\ne0 .
+\]
+All translates of this column occur among the $w_a$ for $1\le a<N$.
+Together with $\mathbf1$ these columns span $D_N\otimes_\Z\Q$,
+of dimension $1+\varphi(N)/2$ since $h\mapsto-h$ has no fixed point.
+
+Choose a basis from the columns under consideration. Expressing
+each remaining column in this basis and clearing denominators
+gives a positive power of the corresponding number as a monomial
+in the basis values times an element of $k^\times$, by the
+zero-weight criterion \cite{KO,Fresan} or Lemma~\ref{compare}.
+This proves the upper bounds. Under \textup{(O)}, the basis values
+are algebraically independent by Lemma~\ref{indep}.
+\end{proof}
+
+For instance $r_{14}=3$. The odd quadratic character of conductor
+seven takes value one at two. The other two odd characters of conductor
+seven are nontrivial at two, an element of order three modulo seven.
+This explains the loss of one dimension in Proposition~\ref{fourteen}.
+
+
+\section{Algebraic relations among periods}\label{orbit}
+
+To test algebraic relations over $k$, we shall substitute
+polynomials in auxiliary variables for a finite list of periods.
+The substitutions come from a single matrix $P$ of integrals.
+
+Fix a number field $L\subset k$. For a finite direct sum of
+cohomology groups over $L$, let $P$ be the matrix of the comparison
+from algebraic de Rham to Betti cohomology in algebraic de Rham
+bases and rational Betti bases. Its entries are integrals over
+the dual homology basis. On the Tate line
+$H^1(\Gm)=\Q(-1)$ the entry is $\tau=2\pi i$.
+The inclusion $k\subset\C$ identifies $2$-adic \'etale cohomology
+with Betti cohomology tensored with $\Q_2$. Let $G_2$ be the
+identity component of the Zariski closure of the image of
+$\Gal(k/L)$ on the direct sum. Replacing $L$ by a finite extension
+does not change $G_2$.
+
+\smallskip
+\noindent\textbf{Orbit hypothesis \textup{(O)}.}
+For every such finite sum of cohomology groups of smooth
+quasi-projective varieties, including the Tate line, there is a
+$\Q$-group $G$ in Betti coordinates with $G_{\Q_2}=G_2$.
+For every polynomial $f$ over $k$ in the matrix entries,
+\begin{equation}\label{O}
+             f(P)=0\quad\Longrightarrow\quad
+             f(gP)=0\qquad (g\in G(\C)).
+\end{equation}
+In the notation of \cite[Theorem~7.3]{OAI}, $P=c^{-1}$ for the
+Betti-to-de Rham comparison $c$. Right multiplication on $c$
+corresponds to left multiplication on $P$ by the inverse group
+element. Inversion is regular on $\GL$, so one can clear powers
+of the determinant. We use the preservation of each relation in
+\eqref{O}, which is stronger than the bound
+$\trdeg_k k(P)\ge\dim G$.
+
+\subsection{Polynomial expressions for periods}
+By \cite[Lemma~12.2.4 and Theorem~12.2.1]{HMS}, each element of
+$\PP$ is a $k$-linear combination of entries of comparison matrices
+of untwisted relative cohomology groups $H^a(X,D)$. Here $X$ is
+smooth quasi-projective and $D$ is a strict normal crossings
+divisor, possibly empty. This is the effective comparison, before
+inverting $2\pi i$. For finitely many periods we take a direct sum
+over a common number field. The construction of
+\cite[Section~8.1]{LL} reduces these pairs to smooth varieties.
+
+\begin{lemma}\label{snc}
+Assume \textup{(O)}. Then \eqref{O} holds for a finite direct sum of
+the above relative groups and cohomology groups of smooth
+quasi-projective varieties, with the connected $2$-adic monodromy
+group of that direct sum.
+\end{lemma}
+\begin{proof}
+Over a common number field write $D=\bigcup_{i=1}^bD_i$ and let
+$\sigma_i$ cut out $D_i$ in $\mathcal O_X(D_i)$. In the direct sum of
+the bundles $\mathcal O_X\oplus\mathcal O_X(D_i)$ take the variety
+$R$ defined by $u_i v_i=\sigma_i$. It is quasi-projective as a
+closed subvariety of the total space of a vector bundle over $X$,
+and smooth by the local normal crossings coordinates.
+Put $R_D=R\times_X D$ and
+$R^\circ=\{\prod u_i\ne0\}\simeq X\times\Gm^b$.
+The commuting retractions $r_i$ setting $(u_i,v_i)=(1,\sigma_i)$
+define the idempotent $\epsilon=\prod_i(1-r_i^*)$. We have
+\begin{align*}
+ \epsilon H^{a+b}(R)
+ &\xleftarrow{\ \sim\ }\epsilon H^{a+b}(R,R_D)\\
+ &\xrightarrow{\ \sim\ }\epsilon H^{a+b}(R^\circ,R_D\cap R^\circ)
+ \simeq H^a(X,D)(-b).
+\end{align*}
+For the first arrow, on each intersection over boundary components,
+one factor has $u_iv_i=0$. Contracting the two axes to their origin
+and then to $(1,0)$ gives a homotopy to the corresponding retraction.
+Thus $\epsilon$ acts by zero on the first page of the spectral
+sequence of the finite closed cover of $R_D$ by the inverse images
+of the $D_i$. It acts nilpotently on the abutment, since the
+filtration is finite. Idempotence gives $\epsilon H^*(R_D)=0$,
+so the first arrow is an isomorphism by the exact sequence of the pair.
+
+For the second arrow compare the relative direct images on $X$.
+Off $D$ the spaces agree. On a small polydisc about a boundary
+point trivialize the line bundles and use the vanishing $\sigma_i$
+as part of a coordinate system. On its inverse image, scaling the
+corresponding $u_i,v_i$ by $t\in[0,1]$ scales these base coordinates
+by $t^2$. In the other factors keep $u_i$ fixed and solve for $v_i$.
+At zero the whole inverse image lands over $D$ and the boundary is
+preserved throughout. On $R^\circ$ scale just the base coordinates,
+keeping all $u_i$ fixed. The relative cohomology of both inverse
+images therefore vanishes on a basis of such polydiscs. This proves
+the isomorphism on stalks. On $X\times\Gm^b$, $1-r_i^*$ kills
+$H^0$ of the $i$th torus factor and is the identity on its $H^1$.
+The K\"unneth formula gives the last isomorphism. All maps and
+projectors are algebraic, so the Betti isomorphisms carry over to
+de Rham and \'etale cohomology by comparison.
+
+Adjoin $H^1(\Gm)$ to the absolute system. Let $\chi_T$ denote
+the character on this Tate line, and let $P_\epsilon$ be the
+comparison matrix on $\epsilon H^{a+b}(R)$ in compatible bases.
+The comparison matrix and action on $H^a(X,D)$ are
+\[
+ P_{\rm rel}=\tau^{-b}P_\epsilon,\qquad
+ g_{\rm rel}=\chi_T(g)^{-b}\,g|_{\epsilon H^{a+b}(R)} .
+\]
+Consequently a polynomial relation on the relative matrices pulls
+back, after clearing powers of $\tau$, to a polynomial relation on
+the absolute system. The action above is defined over $\Q$ in
+Betti coordinates. Its image on the connected group is the connected
+monodromy group of the relative system, by Zariski density and
+closedness of algebraic group images. Applying \eqref{O} to the
+absolute system proves the lemma.
+\end{proof}
+
+\subsection{Cocharacters with nonnegative exponents}
+
+We shall use certain periods that acquire a single monomial factor
+under substitution. Let $E=\Q(\mu_N)\subset k$ and identify its
+embeddings with $U_N$ by fixing a primitive $N$th root of unity
+$\zeta_N$. Include in the direct sum finitely many groups $H^1(A)$,
+where $A$ has complex multiplication by $E$ and $H^1(A)$ has rank
+one over $E$. We also allow rank-one $E$-summands
+cut out by algebraic projectors with coefficients in $E$.
+For external coefficients we tensor with the constant rational
+vector space $E$ with its multiplication action.
+Write $M_B$ for the Betti realization of such a summand $M$.
+For $h\in U_N$ the eigenspace in $M_B\otimes_\Q\C$ on which
+$\zeta_N$ acts by $\zeta_N^h$ is one-dimensional. Denote the first
+index of its Hodge type by $p_M(h)$. At the identity embedding,
+the comparison between the de Rham and Betti eigenlines is given
+in $k$-bases by a scalar $P_M$, well defined up to $k^\times$.
+
+\begin{lemma}\label{ht}
+Assume \textup{(O)}. For each $h\in U_N$ there is a cocharacter,
+that is, a homomorphism of algebraic groups
+$\lambda_h:\Gm\to G_{\C}$, with the following properties.
+On all untwisted relative and absolute cohomology its matrix is
+polynomial in $t$. On $\Q(-1)$ it acts by $t$. On the identity
+eigenline of every indicated $M$ it acts by $t^{p_M(h)}$.
+\end{lemma}
+\begin{proof}
+Fix an embedding $\iota:k\hookrightarrow\C_2$, where $\C_2$ is
+the completion of an algebraic closure of $\Q_2$. Enlarge $L$ to
+contain $E$ and to define all the endomorphisms and projectors.
+Extend $\iota\circ h^{-1}$ on $E$ to an embedding
+$j:L\hookrightarrow\C_2$. Restrict the representation to the
+decomposition group at the corresponding place and take its
+Hodge--Tate grading, with $\Q_2(-1)$ of
+index one. By the filtered de Rham comparison
+\cite[Theorem~3.6]{Beilinson} its indices are the filtration indices
+of algebraic de Rham cohomology after base change by $j$. For
+$H^a(X,D)$ apply the comparison to the relative cone formed from
+$X$ and the simplicial diagram of smooth boundary intersections.
+In all these untwisted groups $F^0H_{\dR}=H_{\dR}$, so the indices
+are nonnegative. Equivalently, the summand $H^a(X,D)(-b)$ in
+Lemma~\ref{snc} has indices at least $b$ before removing the twist.
+On the $h$-eigenspace in de Rham cohomology an element $e\in E$
+acts by $h(e)$. After base change it acts by $j(h(e))=\iota(e)$.
+Thus the index on the fixed $\iota$-eigenline is $p_M(h)$.
+
+Let $t$ act by $t^r$ on the summand of index $r$. To see that this
+action lies in the global Zariski closure after extension of scalars,
+recall that the Hodge--Tate grading respects tensor products, duals
+and Galois-stable subspaces.
+By Chevalley's theorem the closure is the stabilizer of a line in
+an algebraic representation of the ambient general linear group.
+In characteristic zero such a representation is a summand of a
+finite sum of tensor products of the standard representation and
+its dual. The line is stable under the decomposition group, hence
+under the grading. The cocharacter has connected image
+and therefore lies in $G_2$ after scalar extension. Transport to $\C$
+by a field isomorphism $\C_2\simeq\C$ extending $\iota^{-1}$ on
+$\iota(k)$. Both algebraically closed fields have transcendence
+degree $2^{\aleph_0}$ over the respective copies of $k$, so the
+isomorphism exists by a choice of transcendence bases.
+Since the group is rational in Betti coordinates, the target
+group is the one in \eqref{O}. A representation of $\Gm$ with
+nonnegative indices has polynomial matrix entries in any basis.
+\end{proof}
+
+Fix an ordering of $U_N$ and use independent variables $t_h$.
+For $w\in\Z^{U_N}$ write $t^w=\prod_h t_h^{w(h)}$. In the product
+\begin{equation}\label{motion}
+               g(t)=\prod_{h\in U_N}\lambda_h(t_h)
+\end{equation}
+the factors need not commute.
+Each factor acts by a scalar on every selected eigenline. Hence
+the substitution $P\mapsto g(t)P$ sends
+\[
+ P_M\longmapsto P_Mt^{p_M},\qquad
+ \pi\longmapsto\pi\prod_h t_h .
+\]
+For a chosen presentation of $x\in\PP$ it gives a polynomial
+$X(t)$ with $X(\mathbf1)=x$. For $x\in F$ it gives a rational
+function regular at $\mathbf1$. By \eqref{O}, every polynomial
+relation over $k$ among the entries remains an identity on the
+torus, hence an identity of rational functions. For quotients
+we first clear the denominators, which are nonzero at $\mathbf1$.
+
+For example, suppose $1/\pi\in\PP$. Using a single cocharacter
+in the relation $\pi(1/\pi)=1$ gives $\pi tX(t)=1$ for every
+$t\in\C^\times$, with $X\in\C[t]$. Evaluating this polynomial identity
+at $t=0$ gives $0=1$.
+
+
+\section{Cyclotomic CM periods}\label{CM}
+
+For nonzero numbers $u,v$ write $u\isalg v$ if $u/v\in k^\times$.
+We construct a quotient of periods for each $w\in D_N$ and a
+period for each $w\in D_N^+$. These constructions and the
+comparisons up to $k^\times$ are unconditional.
+
+\subsection{Comparison of lines}
+
+Consider tensors of $H^1$ of abelian varieties over $k$, their duals,
+Tate lines and direct summands defined by algebraic projectors.
+We require the $E$-action to respect the Hodge structure and to
+act compatibly on the Betti and de Rham realizations under comparison.
+For an object of rank one over $E$, the weight function records the
+first Hodge index at every embedding. Complex conjugation shows
+that the second index at $h$ is the first at $-h$.
+We take the period at the identity embedding. Tensor products
+over $E$ add weight functions and multiply periods up to $k^\times$,
+since the separability idempotent of $E$ selects the factors
+with matching embeddings in the tensor product over $\Q$.
+The $E$-linear dual negates the weight function and inverts the
+period. The trace pairing identifies its underlying rational
+space with the rational dual.
+
+\begin{lemma}\label{same}
+Two such lines with the same weight function have periods whose
+ratio belongs to $k^\times$.
+\end{lemma}
+\begin{proof}
+Any $E$-linear Betti isomorphism between the lines is an isomorphism
+of rational Hodge structures, since it respects every eigenspace
+and its bidegree. In the ambient tensor construction it is a rational
+Hodge tensor, using the projectors to extend it by zero.
+Polarization, K\"unneth and the use of separate copies of each
+abelian variety realize this tensor as a Hodge class on an abelian
+variety with the appropriate Tate twist. By Deligne's theorem
+\cite[Theorem~2.11]{Deligne} this class over $\C$ is absolute Hodge.
+By \cite[Proposition~2.9 and the definitions following Remark~2.10]{Deligne},
+applied to the model over the algebraically closed field $k$, its
+de Rham component is defined over $k$. On the identity eigenlines
+the Betti and de Rham maps therefore have scalars
+$a_B,a_{\dR}\in k^\times$. If the two periods are $P_1,P_2$,
+compatibility with comparison gives $a_BP_1=P_2a_{\dR}$.
+\end{proof}
+
+\subsection{The Fermat periods}
+
+For $1\le j\le N-2$ put $B_j=B(1/N,j/N)$ and let $C_N$
+be the smooth projective Fermat curve $x^N+y^N=1$ in affine
+coordinates. A rank-one $E$-summand of $H^1(C_N)\otimes_\Q E$
+has period $B_j$ up to
+$k^\times$, with weight function
+\begin{equation}\label{carry}
+ d_j(h)=\mathbf 1_{\{\{h/N\}+\{jh/N\}<1\}}
+       =w_1(h)+w_j(h)-w_{j+1}(h).
+\end{equation}
+We use the computation in \cite[Appendix]{Gross} and
+\cite[Section~9.2]{LL}. On $C_N$ the forms
+$x^{a-1}y^{b-N}\,dx$, $a,b\ge1$, $a+b<N$, are regular. At $y=0$
+use $x^{N-1}dx=-y^{N-1}dy$, and at infinity the order is
+$N-a-b-1$. Their distinct diagonal characters and the genus formula
+show that they form a basis of holomorphic differentials. Their
+conjugates give the complementary characters in $H^1$.
+If $\sigma_x,\sigma_y$ multiply the indicated coordinates by
+$\zeta_N$, the projector
+\[
+ N^{-2}\sum_{r,s=0}^{N-1}\zeta_N^{-r-js}
+                 (\sigma_x^r\sigma_y^s)^*
+\]
+on $H^1(C_N)\otimes_\Q E$ selects the character $(h,hj)$ at the
+embedding $h$ of the coefficient field. The two residues and their
+sum are all nonzero modulo $N$. Their least positive representatives sum
+to less than $N$ precisely in the holomorphic case. This gives
+\eqref{carry}. The identification of $H^1(C_N)$ with the first
+cohomology of its Jacobian puts this summand in the class of
+objects considered in Lemma~\ref{same}.
+
+Let $\delta$ be the positive arc from $(0,1)$ to $(1,0)$.
+The substitution $s=x^N$ gives $\int_\delta y^{j-N}\,dx=B_j/N$.
+Since $\sigma_x$ fixes the initial point and $\sigma_y$ fixes
+the final point, $(1-\sigma_{x*})(1-\sigma_{y*})\delta$ is a cycle.
+The integral over it is
+$(1-\zeta_N)(1-\zeta_N^j)B_j/N\ne0$.
+Thus evaluation on this cycle gives a nonzero Betti functional
+on the identity eigenline, proving the period formula.
+
+Multiplying $B_j=\gamma_1\gamma_j/\gamma_{j+1}$ for $1\le j<a$
+gives $\prod_{j=1}^{a-1}B_j=\gamma_1^a/\gamma_a$.
+Taking $a=N-1$ and using the reflection formula gives
+\begin{equation}\label{beta}
+ \gamma_1^N=\frac{\pi}{\sin(\pi/N)}\prod_{j=1}^{N-2} B_j,
+ \qquad
+ \gamma_a=\gamma_1^a\bigg/\prod_{j=1}^{a-1} B_j .
+\end{equation}
+Summing \eqref{carry} gives $\sum_{j=1}^{N-2}d_j=Nw_1-\mathbf1$.
+The Tate line with coefficients in $E$ has weight function
+$\mathbf1$ and period $\tau\isalg\pi$. Hence $\gamma_a^N$ is,
+up to $k^\times$, a tensor period of weight $Nw_a$.
+
+For \eqref{profile}, take $\ell=Nq$ where $q$ is a positive
+common denominator of $b$ and all $m_a$. Formula~\eqref{beta}
+writes $A^\ell$ as a Laurent monomial in $\pi$ and the $B_j$ with
+coefficient in $k^\times$. Its weight is $\ell w_A$. Negative
+powers correspond to duals, so this expression gives an element
+of $F$. Denote the resulting rational expression in the comparison
+entries by $R_A(P)$. Under \textup{(O)}, substitution by
+\eqref{motion} gives
+\[
+ R_A(P)=A^\ell,\qquad R_A(g(t)P)=A^\ell t^{\ell w_A}.
+\]
+
+\begin{lemma}\label{compare}
+If $w_A=0$ then $A\in k^\times$. For each $w\in D_N$ there is a
+product $P_w$ of CM periods and their inverses with function $w$.
+It belongs to $F$ and can be taken in $\PP$ when $w\in D_N^+$.
+Every expression in \eqref{profile} of weight $w$ is an algebraic
+multiple of $P_w$.
+\end{lemma}
+\begin{proof}
+If $w_A=0$, compare $A^\ell$ with the trivial $E$-line by
+Lemma~\ref{same} and use the algebraic closedness of $k$.
+For $w\in D_N^+$ put $s=w(h)+w(-h)$. A CM type on $E$ selects
+one embedding from each pair $\{h,-h\}$. For each pair put $h$
+in exactly $w(h)$ of the $s$ types $\Phi_1,\ldots,\Phi_s$ and
+$-h$ in the others. Then $w=\sum_{i=1}^s\mathbf1_{\Phi_i}$.
+The empty sum gives the trivial line. Every such type is realized
+on $H^1$ of a CM abelian variety over $k$ with its $E$-action
+\cite[Proposition~3.12 and Corollary~7.10]{Milne}.
+The product of these $H^1$ periods belongs to $\PP$ by the
+effective comparison \cite[Theorem~12.2.1]{HMS} and has weight $w$.
+This is the rank-one case of the construction of Abdulali \cite{Abd}.
+For general $w$, choose $m\ge0$ with $w+m\mathbf1\in D_N^+$.
+The periods of a CM type and its complex conjugate have product
+algebraically proportional to $\pi$ by Lemma~\ref{same}, since
+their weight functions sum to $\mathbf1$. Dividing the period
+for $w+m\mathbf1$ by the $m$th power of this product gives $P_w$.
+Finally $(A/P_w)^\ell\in k^\times$ by Lemma~\ref{same}, so
+$A/P_w\in k^\times$.
+\end{proof}
+
+The column calculation in Proposition~\ref{rank} realizes every
+$w\in D_N$ by \eqref{profile} with rational exponents. Choose
+representatives $c_i$ for a $\Z$-basis $v_1,\ldots,v_d$ of $D_N$
+and put $c_{\sum_i n_i v_i}=\prod_i c_i^{n_i}$ for $n_i\in\Z$.
+This gives a multiplicative choice. By Lemma~\ref{compare} each
+$c_i$ is a product of CM periods and their inverses times a
+constant in $k^\times$. Under \textup{(O)}, substitution in these
+expressions by \eqref{motion} gives
+\begin{equation}\label{scaling}
+                 c_i\longmapsto c_i t^{v_i}.
+\end{equation}
+
+\section{Algebraic independence and descent}
+
+\begin{lemma}\label{indep}
+Assume \textup{(O)}. Expressions of the form \eqref{profile}
+with linearly independent weight functions over $\Q$ are algebraically
+independent over $k$.
+\end{lemma}
+\begin{proof}
+Let $A_1,\ldots,A_r$ have $\Q$-linearly independent weights
+$w_1',\ldots,w_r'$. Choose $\ell$ as above for all the $A_i$.
+A polynomial relation over $k$ among their $\ell$th powers gives,
+by \eqref{O} applied to the expressions $R_{A_i}$ in one system,
+\[
+ \sum_{\nu} a_\nu\left(\prod_{i=1}^r A_i^{\ell\nu_i}\right)
+             t^{\ell\sum_i\nu_i w_i'}=0 .
+\]
+The exponents are distinct and each $A_i$ is nonzero. Thus every
+$a_\nu$ vanishes. Taking positive integral powers preserves
+transcendence degree.
+\end{proof}
+
+Write $t^v$ for Laurent monomials in $s$ independent variables.
+A sublattice $D\subset\Z^s$ is saturated if $\Z^s/D$ is torsion-free.
+
+\begin{lemma}\label{pull}
+Let $v_1,\ldots,v_d$ be a basis of a saturated sublattice $D$,
+and let $c_1,\ldots,c_d\in\C^\times$ be algebraically independent
+over $k$. Set $K=k(c_1t^{v_1},\ldots,c_dt^{v_d})$.
+If $X\in\C(t_1,\ldots,t_s)$ is algebraic over $K$, then $X\in K$.
+If, in addition, $X$ is polynomial in $t$, it is a finite $k$-linear
+combination of $c_w t^w$ with
+$w\in D\cap\Z_{\ge0}^s$, where $c_{\sum a_iv_i}=\prod c_i^{a_i}$.
+\end{lemma}
+\begin{proof}
+Since $\Z^s/D$ is free, lifts of a basis of the quotient extend
+$v_1,\ldots,v_d$ to a basis of $\Z^s$. Set $y_i=c_it^{v_i}$,
+taking $c_i=1$ for $i>d$. This gives an invertible Laurent change
+of variables. Since $\C(y_1,\ldots,y_s)$ is purely transcendental
+over $\C(y_1,\ldots,y_d)$, an element algebraic over the latter
+belongs to it. Let $\operatorname{Aut}(\C/k)$ act on the
+coefficients in these coordinates, fixing the $y_i$. The orbit
+of $X$ is finite because its equation has coefficients in
+$k(y_1,\ldots,y_d)$. Fix a monomial order and write $X$ as a
+quotient of coprime polynomials with leading coefficient of the
+denominator equal to one. Uniqueness gives each coefficient a
+finite orbit. A transcendental number has infinite orbit over $k$,
+as is seen by extending it to a transcendence basis and translating
+it by integers. Thus the coefficients belong to $k$.
+
+If $X$ is polynomial in $t$, it is a Laurent polynomial in all the
+$y_i$. Since $X\in k(y_1,\ldots,y_d)$, uniqueness of the Laurent
+expansion excludes all variables $y_i$ with $i>d$ and shows that
+every coefficient is fixed by $\operatorname{Aut}(\C/k)$.
+Thus the coefficients lie in $k$. Returning to $t$, the basis
+property ensures that distinct monomials remain distinct.
+Polynomiality excludes all negative exponents.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+The equations defining $D_N$ exhibit it as the kernel of an
+integer matrix. The quotient is isomorphic to the image of the
+matrix, hence is torsion-free. The $c_i$ are algebraically independent
+by Lemma~\ref{indep}. The fields $K_N$ and $k(c_1,\ldots,c_d)$ have
+the same algebraic closure in $\C$. In one direction this follows
+from the rational exponents in the choice of $c_i$. In the other,
+$Nw_a$ and $\mathbf1$ lie in $D_N$, so Lemma~\ref{compare} identifies
+$\gamma_a^N$ and $\pi$ with algebraic multiples of the corresponding
+basis products.
+
+Given $x\in F\cap\acl(K_N)$, choose a nonzero equation
+$H(c_1,\ldots,c_d,x)=0$ with $H\in k[Y_1,\ldots,Y_d,Z]$ of positive
+degree in $Z$. Write $x=u/v$ with $u,v\in\PP$ and $v\ne0$.
+Use one system for $u,v$ and the CM periods representing the
+$c_i$. By \eqref{O}, \eqref{motion} and \eqref{scaling},
+\[
+                  H(c_1t^{v_1},\ldots,c_dt^{v_d},X(t))=0 .
+\]
+The substituted leading coefficient is nonzero because the $v_i$
+are independent. Lemma~\ref{pull} applies. On evaluating at
+$\mathbf1$ we obtain $x\in k(c_1,\ldots,c_d)$, since no nonzero
+denominator over $k$ vanishes at the algebraically independent $c_i$.
+If $x\in\PP$, use a polynomial presentation at the outset.
+The last part of Lemma~\ref{pull} gives exactly the asserted support
+in \eqref{ring}. Conversely all the indicated elements are present by
+Lemma~\ref{compare}. Distinct $w$ give distinct Laurent monomials
+in the algebraically independent $c_i$, hence a direct sum.
+The rule $c_wc_{w'}=c_{w+w'}$ identifies it with $k[D_N^+]$.
+
+Suppose $A\in F$. Represent $A$ by a quotient $S(P)$ of two
+periods, adjoining the periods in $R_A(P)$ to the same system.
+Clearing denominators in $S(P)^\ell-R_A(P)=0$ gives a relation
+over $k$. Hence \eqref{O} gives
+\[
+ X(t)^\ell=A^\ell t^{\ell w_A},\qquad X(t)=S(g(t)P).
+\]
+Taking orders along $t_h=0$ gives $\operatorname{ord}_{t_h=0}X=w_A(h)$.
+This is an integer, and is nonnegative if $A\in\PP$ and we choose
+$S$ polynomial. Conversely $w_A(h)+w_A(-h)=2b+\sum_a m_a$, so
+integral weights lie in $D_N$. Lemma~\ref{compare} now proves both
+sufficiency statements. Applying the same identity with $S$ constant
+to $A/B$ whenever $A/B\in k^\times$ shows that $w_A=w_B$.
+For integral exponents $w_A(h)\equiv-h\sum_a a m_a/N\pmod{\Z}$.
+Taking $h=1$ gives the stated integrality criterion.
+\end{proof}
+
+
+\section{The field extension and its Galois action}
+
+\begin{proof}[Proof of Theorem~\ref{first}]
+Let $x\in F$ be algebraic over $k(\pi)$. Choose a nonzero
+$H\in k[Y,Z]$ with $H(\pi,x)=0$. Adjoin the Tate line and use one
+cocharacter from Lemma~\ref{ht}. Then $H(\pi t,X(t))=0$ by
+\eqref{O}. Since $\pi t$ is transcendental over $k$, this is a
+nonzero equation over $k(\pi t)$.
+Lemma~\ref{pull} in one variable, with $c_1=\pi$ and $v_1=1$,
+gives $X(t)\in k(\pi t)$, and $X(t)\in k[\pi t]$ for a period.
+Evaluation at one and the transcendence of $\pi$ give the first two
+equalities. In $k(T)$, $1/T$ has a pole at zero and $T$ has odd
+order there. Thus $1/\pi\notin k[\pi]$ and $\pi$ is not a square
+in $k(\pi)$.
+
+For $N\ge2$ write $\gamma_a=\Gamma(a/N)$ for $1\le a<N$ and put
+$F_N=F(\gamma_1)$. For $N\ge3$, \eqref{beta} gives
+$\gamma_1^N\in F$ and $\gamma_a/\gamma_1^a\in F^\times$.
+For $0<d<N$ the weight $w_{\gamma_1^d}(1)=d-d/N$ is not integral,
+so $\gamma_1^d\notin F$. For $N=2$ the corresponding statements
+follow from $\Gamma(1/2)^2=\pi$ and $\sqrt\pi\notin F$.
+Since $F$ contains all roots of unity, $F_N$ is the splitting field
+of $X^N-\gamma_1^N$. Its Galois group embeds in $\mu_N$ by
+$\sigma\mapsto\sigma(\gamma_1)/\gamma_1$. An image of order $d<N$
+would fix $\gamma_1^d$, a contradiction. Thus $[F_N:F]=N$.
+The action on $\gamma_a$ is by the $a$th power of this character.
+For $\gcd(a,N)=1$ the character is faithful, so the orbit of
+$\gamma_a$ has size $N$ and $[F(\gamma_a):F]=N$.
+
+For $N\mid M$ we have
+\[
+ \Gamma(1/N)/\Gamma(1/M)^{M/N}\in F^\times
+\]
+by \eqref{beta} at level $M$ if $M\ge3$, and trivially for $M=2$.
+Thus $F_N\subseteq F_M$ and restriction sends $\zeta$ to
+$\zeta^{M/N}$. The values at positive integers are factorials,
+and the recurrence reduces every nonintegral rational argument to
+one in $(0,1)$ up to a factor in $\Q^\times$. The required extension
+is therefore the directed union of the $F_N$, with Galois group
+the stated inverse limit.
+\end{proof}
+
+\begin{corollary}
+Assume \textup{(O)}. For a finite list $x_i\in\Q\cap(0,1)$ and
+integers $n_i$, the degree over $F$ of $\prod_i\Gamma(x_i)^{n_i}$
+is the denominator of
+$\sum_i n_ix_i$ in lowest terms. Values of such products with
+distinct sums in $\Q/\Z$ are linearly independent over $F$.
+\end{corollary}
+\begin{proof}
+Choose a common denominator $N$ for all arguments in the products
+under consideration and write $x_i=a_i/N$. Each product lies in
+$F^\times\gamma_1^r$, where $0\le r<N$ and
+$r\equiv\sum_i n_i a_i\pmod N$. Its character has order
+$N/\gcd(r,N)$, the reduced denominator of $\sum_i n_ix_i$.
+Distinct sums modulo $\Z$ give distinct members of the $F$-basis
+$1,\gamma_1,\ldots,\gamma_1^{N-1}$ up to nonzero factors in $F$.
+\end{proof}
+
+\section{Units in the ring of periods}\label{units}
+
+Murty and Rath \cite[p.~114]{MR} ask whether every unit of $\PP$
+is algebraic. For every direct sum of absolute cohomology
+groups as in Section~\ref{orbit}, we now assume the upper bound
+\begin{equation}\label{upper}
+                       \trdeg_k k(P)\le\dim G .\tag{U}
+\end{equation}
+For the relation of this bound to the comparison theorem,
+see \cite[Sections~8.4--8.5]{LL}.
+
+\begin{proposition}
+Assuming \textup{(O)} and \textup{(U)}, $\PP^\times=k^\times$.
+\end{proposition}
+\begin{proof}
+Take $x,y\in\PP$ with $xy=1$. First let $P$ be the comparison
+matrix of the absolute system used in Lemma~\ref{snc} to present
+$x$ and $y$. Let $V$ be the Zariski closure over $k$ of $P$ in
+$\GL$. The variety $V$ is irreducible over the algebraically closed
+field $k$, hence geometrically irreducible. By \textup{(O)},
+$V_\C$ contains the closed translate $G_\C P$. Since $P$ is
+invertible, \textup{(U)} gives
+\[
+ \dim(G_\C P)=\dim G\le\dim V=\trdeg_k k(P)\le\dim G .
+\]
+Thus $V_\C=G_\C P$.
+
+Projection to the summands and division by the Tate factors in
+Lemma~\ref{snc} define a regular map over $k$ on $V$, since the
+Tate entries are invertible there. Its image after base change is
+the orbit of the relative comparison matrix, a translate of a
+closed algebraic subgroup. This image is the entire relative
+locus. Indeed, the absolute matrix is a generic point of $V$ over
+$k$, so the closure of its image over $k$ is the closure of the
+image of $V$. Formation of the latter closure commutes with
+extension of scalars, since it is defined by the kernel of the map
+on coordinate rings. Henceforth $P$ and $G$ refer to the relative
+system, including the absolute summands used for $x$ and $y$.
+
+After a finite extension of $L$ we may assume that the Zariski
+closure of the Galois image is connected and that all boundary
+components are defined over $L$. Choose a good finite place away
+from $2$, with residue cardinality $q$, at which all smooth strata
+have good models and their cohomology commutes with base change.
+Such places exist by spreading out and generic base change.
+By the weight theorem \cite{Weil}, the geometric Frobenius
+eigenvalues on $H^j$ of each smooth stratum have weights at least $j$.
+
+For a pair $(X,D)$ write $D_I=\bigcap_{i\in I}D_i$ and
+$D_\varnothing=X$. The relative complex gives the Galois-equivariant
+spectral sequence
+\[
+ E_1^{p,j}=\bigoplus_{|I|=p}H^j(D_I,\Q_2)
+ \quad\Longrightarrow\quad H^{p+j}(X,D;\Q_2),
+\]
+where the cohomology is geometric \'etale cohomology.
+In total degree $a$, only $E_1^{a,0}$ can contribute weight zero.
+The last step of the decreasing filtration is a subspace
+isomorphic to $E_\infty^{a,0}$. It is a subquotient of a permutation
+representation on connected components, so the Galois image on
+it is finite. The connected group therefore fixes it pointwise.
+All Frobenius weights on the quotient are strictly positive.
+
+The semisimple part of geometric Frobenius belongs to $G_2$.
+Write its eigenvalues in a diagonalizing basis as $\alpha_i$.
+Fix a complex embedding $\iota_\infty$ of the number field they
+generate and define the integers $w_i$ by
+$|\iota_\infty(\alpha_i)|=q^{w_i/2}$.
+Every relation $\prod_i\alpha_i^{n_i}=1$ implies $\sum_i n_iw_i=0$.
+The diagonal matrix $\lambda(t)=\operatorname{diag}(t^{w_i})$
+therefore satisfies the character equations defining the Zariski
+closure of the cyclic group generated by the semisimple part.
+This gives a cocharacter, which we transport to $\C$ as in
+Lemma~\ref{ht}. Since $w_i\ge0$, the matrix extends to $t=0$.
+Its value $\lambda(0)$ is the projector onto the weight-zero
+subspace, so $g\lambda(0)=\lambda(0)$ for every $g\in G(\C)$.
+
+Write $x=X(P)$ and $y=Y(P)$ with $X,Y$ polynomials over $k$ in
+the relative comparison entries. For $g\in G(\C)$ and
+$t\in\C^\times$, \eqref{O} gives
+\[
+ X(g\lambda(t)P)\,Y(g\lambda(t)P)=1 .
+\]
+Both factors are polynomials in $t$ and hence constant, since
+their product is one. Evaluating at $t=1$ and $t=0$ gives
+\[
+ X(gP)=X(g\lambda(0)P)=X(\lambda(0)P).
+\]
+Thus $X$ is constant on the full locus of $P$ over $k$.
+This nonempty variety has a $k$-point, so the constant $x$ belongs
+to $k$. Conversely $k^\times\subseteq\PP^\times$.
+\end{proof}
+
+\section*{AI disclosure}
+\noindent GPT-6.3 Astra supplied the proof. The authors revised and formalized it.
+\begin{thebibliography}{99}
+\small\raggedright
+\bibitem{Abd}
+S. Abdulali, Hodge structures of CM-type,
+J. Ramanujan Math. Soc. \textbf{20} (2005), 155--162.
+\arxiv{math/0601052}.
+\bibitem{Beilinson}
+A. Beilinson, $p$-adic periods and derived de Rham cohomology,
+J. Amer. Math. Soc. \textbf{25} (2012), 715--738.
+\arxiv{1102.1294}.
+\bibitem{Carlton}
+M. A. Carlton, \href{https://math.ucv.ro/~radulescu/articles/amm0910.pdf}{Gamma products},
+solution to Problem 11426 proposed by M. L. Glasser,
+Amer. Math. Monthly \textbf{117} (2010), 842.
+\bibitem{Ch}
+T. Chatterjee and S. Dhillon, \href{https://doi.org/10.1112/mtk.12139}{A note on a variant of a conjecture of Rohrlich},
+Mathematika \textbf{68} (2022), 400--415.
+\bibitem{Deligne}
+P. Deligne, \href{https://www.jmilne.org/math/Documents/Deligne82.pdf}{Hodge cycles on abelian varieties}
+(notes by J. S. Milne), in \emph{Hodge Cycles, Motives, and Shimura
+Varieties}, Lecture Notes in Math. 900, Springer, 1982, 9--100.
+\bibitem{Weil}
+P. Deligne, La conjecture de Weil. II,
+Publ. Math. IH\'ES \textbf{52} (1980), 137--252.
+\bibitem{Fresan}
+J. Fres\'an, Periods of Hodge structures and special values of the
+gamma function, Invent. Math. \textbf{208} (2017), 247--282.
+\arxiv{1403.4105}.
+\bibitem{FresanTalk}
+J. Fres\'an, \href{https://www.tims.ntu.edu.tw/modules/news/article.php?storyid=3836}{Gamma values: regular and irregular},
+Taida Institute for Mathematical Sciences, 16 December 2016.
+\bibitem{Gross}
+B. H. Gross, On the periods of abelian integrals and a formula of
+Chowla and Selberg, with an appendix by D. E. Rohrlich,
+Invent. Math. \textbf{45} (1978), 193--211.
+\bibitem{GMR}
+S. Gun, M. R. Murty and P. Rath,
+\href{https://doi.org/10.4153/CJM-2010-078-9}{Transcendental nature of special values of $L$-functions},
+Canad. J. Math. \textbf{63} (2011), 136--152.
+\bibitem{HMS}
+A. Huber and S. M\"uller-Stach, \emph{Periods and Nori Motives},
+Springer, 2017. References are to the
+\href{https://home.mathematik.uni-freiburg.de/arithgeom/preprints/buch-errata/buch-errata.pdf}{corrected version of July 1, 2025}.
+\bibitem{KO}
+N. Koblitz and A. Ogus, Algebraicity of some products of values of the
+$\Gamma$ function, appendix to P. Deligne, Valeurs de fonctions $L$
+et p\'eriodes d'int\'egrales, Proc. Sympos. Pure Math. \textbf{33},
+part 2 (1979), 343--345.
+\bibitem{KZ}
+M. Kontsevich and D. Zagier, \href{https://doi.org/10.1007/978-3-642-56478-9_39}{Periods},
+in \emph{Mathematics Unlimited---2001 and Beyond}, Springer, 2001,
+771--808.
+\bibitem{LL}
+C. D. Long and A.-A. Le Blanc,
+\href{https://hexagonmath.org/pdf/2612.01535v1}{A relative Schanuel theorem over fields of periods},
+Hexagon 2612.01535v1, December 2026.
+\bibitem{Milne}
+J. S. Milne, \href{https://www.jmilne.org/math/CourseNotes/CM.pdf}{\emph{Complex Multiplication}},
+preliminary notes, version 0.10, July 14, 2020.
+\bibitem{MR}
+M. Ram Murty and P. Rath, \emph{Transcendental Numbers},
+Springer, 2014.
+\bibitem{Nij}
+A. Nijenhuis, Short Gamma products with simple values,
+Amer. Math. Monthly \textbf{117} (2010), 733--737.
+Preprint titled \emph{Small Gamma products with simple values},
+\arxiv{0907.1689}.
+\bibitem{OAI}
+OpenAI,
+\href{https://github.com/openai/math/blob/main/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf}{Monodromy and algebraic relations among periods},
+preprint, 11 December 2026 repository edition, Theorem 7.3.
+\bibitem{scope}
+OpenAI, \href{https://github.com/openai/math/blob/main/lean/docs/382.md}{Arithmetic tensor geometry, periods and transcendence},
+formalization scope for family 382, December 2026.
+\bibitem{Wald}
+M. Waldschmidt, Transcendence of periods: the state of the art,
+Pure Appl. Math. Q. \textbf{2} (2006), 435--463.
+\end{thebibliography}
+
+\end{document}
+
