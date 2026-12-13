@@ -1,14 +1,6 @@
 # gamma-values-and-periods
 
-Under the period orbit hypothesis (O), we have
-
-$$
-\frac{1}{\pi}\notin\mathcal{P},
-\qquad
-\bigl[F\bigl(\Gamma(a/N)\bigr):F\bigr]=N
-$$
-
-for every reduced fraction $a/N\in(0,1)$. Here $\mathcal{P}$ is the ring of Kontsevich–Zagier periods and $F=\operatorname{Frac}(\mathcal{P})$.
+Under the period orbit hypothesis, 1/π is not a Kontsevich–Zagier period, and Γ(a/N) has degree N over the field of periods for every reduced fraction a/N in (0, 1).
 
 ## Main theorem
 
