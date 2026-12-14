@@ -1,0 +1,141 @@
+'GammaPeriods.Claims.theorem_1_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GammaPeriods.Claims.theorem_1_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GammaPeriods.Claims.proposition_2_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GammaPeriods.Claims.proposition_2_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GammaPeriods.Claims.lemma_3_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GammaPeriods.Claims.lemma_3_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GammaPeriods.Claims.lemma_4_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GammaPeriods.Claims.lemma_4_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GammaPeriods.Claims.lemma_5_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GammaPeriods.Claims.lemma_5_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GammaPeriods.Claims.corollary_6_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GammaPeriods.Claims.proposition_7_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+GammaPeriods.Claims.theorem_1_1 {C : GammaPeriods.Article.Catalogue} (R : GammaPeriods.Article.ComparisonFacts C)
+  (h : C.O) :
+  ↑GammaPeriods.KZ.periods ∩ {x | IsAlgebraic (↥GammaPeriods.k⟮↑Real.pi⟯) x} = ↑GammaPeriods.k[↑Real.pi] ∧
+    ↑GammaPeriods.Article.F ∩ {x | IsAlgebraic (↥GammaPeriods.k⟮↑Real.pi⟯) x} = ↑GammaPeriods.k⟮↑Real.pi⟯ ∧
+      (↑Real.pi)⁻¹ ∉ GammaPeriods.KZ.periods ∧
+        ↑√Real.pi ∉ GammaPeriods.Article.F ∧
+          (∀ (a N : ℕ),
+              0 < a →
+                a < N →
+                  a.Coprime N →
+                    Module.finrank ↥GammaPeriods.Article.F ↥(↥GammaPeriods.Article.F)⟮GammaPeriods.G (↑a / ↑N)⟯ = N) ∧
+            IsGalois ↥GammaPeriods.Article.F ↥(GammaPeriods.Tower.allGamma GammaPeriods.KZ.periods) ∧
+              Nonempty
+                (Gal(↥(GammaPeriods.Tower.allGamma GammaPeriods.KZ.periods)/↥GammaPeriods.Article.F) ≃ₜ*
+                  ↥GammaPeriods.Tower.complexLimit)
+GammaPeriods.Claims.theorem_1_2 {C : GammaPeriods.Article.Catalogue} (R : GammaPeriods.Article.ComparisonFacts C)
+  (h : C.O) {N : ℕ} [NeZero N] [Fact (2 < N)] (T : GammaPeriods.Article.CMFacts N) :
+  ∃ c,
+    (∀ (v : ↥(GammaPeriods.Weights.D N)),
+        ∃ b m,
+          GammaPeriods.Weights.A N b m = GammaPeriods.Descent.value c v ∧
+            ∀ (i : GammaPeriods.Weights.U N), GammaPeriods.Weights.profile b m i = ↑(↑v i)) ∧
+      (∀ (v w : ↥(GammaPeriods.Weights.D N)),
+          GammaPeriods.Descent.value c (v + w) = GammaPeriods.Descent.value c v * GammaPeriods.Descent.value c w) ∧
+        ↑GammaPeriods.Article.F ∩ {x | IsAlgebraic (↥(GammaPeriods.Weights.K N)) x} =
+            ↑(IntermediateField.adjoin GammaPeriods.k (Set.range (GammaPeriods.Descent.value c))) ∧
+          ↑GammaPeriods.KZ.periods ∩ {x | IsAlgebraic (↥(GammaPeriods.Weights.K N)) x} =
+              ↑(GammaPeriods.Descent.coneEval GammaPeriods.k c (GammaPeriods.Weights.positive N)).range ∧
+            (∀ (x : ℂ),
+                x ∈ GammaPeriods.KZ.periods ∧ IsAlgebraic (↥(GammaPeriods.Weights.K N)) x ↔
+                  ∃! a, (a.sum fun v b => (algebraMap GammaPeriods.k ℂ) b * GammaPeriods.Descent.value c ↑v) = x) ∧
+              GammaPeriods.Descent.genField GammaPeriods.k c =
+                  IntermediateField.adjoin GammaPeriods.k (Set.range (GammaPeriods.Weights.generators c)) ∧
+                AlgebraicIndependent GammaPeriods.k (GammaPeriods.Weights.generators c) ∧
+                  Algebra.trdeg GammaPeriods.k ↥(GammaPeriods.Descent.genField GammaPeriods.k c) =
+                      ↑(1 + N.totient / 2) ∧
+                    Function.Injective
+                        ⇑(GammaPeriods.Descent.coneEval GammaPeriods.k c (GammaPeriods.Weights.positive N)) ∧
+                      Nonempty
+                          (AddMonoidAlgebra GammaPeriods.k ↥(GammaPeriods.Weights.Dplus N) ≃ₐ[GammaPeriods.k]
+                            ↥(GammaPeriods.Descent.coneEval GammaPeriods.k c (GammaPeriods.Weights.positive N)).range) ∧
+                        (∀ (b : ℚ) (m : ℕ → ℚ),
+                            GammaPeriods.Weights.A N b m ∈ GammaPeriods.Article.F ↔
+                              ∀ (i : GammaPeriods.Weights.U N), ∃ z, GammaPeriods.Weights.profile b m i = ↑z) ∧
+                          (∀ (b : ℚ) (m : ℕ → ℚ),
+                              GammaPeriods.Weights.A N b m ∈ GammaPeriods.KZ.periods ↔
+                                ∀ (i : GammaPeriods.Weights.U N),
+                                  ∃ z, 0 ≤ z ∧ GammaPeriods.Weights.profile b m i = ↑z) ∧
+                            ∀ (b : ℤ) (m : ℕ → ℤ),
+                              (GammaPeriods.Weights.A N ↑b fun a => ↑(m a)) ∈ GammaPeriods.Article.F ↔
+                                ↑N ∣ ∑ a ∈ Finset.Ico 1 N, ↑a * m a
+GammaPeriods.Claims.proposition_2_1 :
+  Real.Gamma (1 / 14) * Real.Gamma (9 / 14) * Real.Gamma (11 / 14) = 4 * Real.pi ^ (3 / 2) ∧
+    Algebra.trdeg ℚ ↥(IntermediateField.adjoin ℚ (GammaPeriods.reducedGenerators 14)) ≤ 3 ∧ 1 + Nat.totient 14 / 2 = 4
+GammaPeriods.Claims.proposition_2_2 (N : ℕ) (hn : 2 < N) :
+  Algebra.trdeg GammaPeriods.k ↥(GammaPeriods.reducedField N) ≤ ↑(GammaPeriods.Weights.r N) ∧
+    ∀ {C : GammaPeriods.Article.Catalogue},
+      GammaPeriods.Article.ComparisonFacts C →
+        C.O →
+          Algebra.trdeg GammaPeriods.k ↥(GammaPeriods.reducedField N) = ↑(GammaPeriods.Weights.r N) ∧
+            Algebra.trdeg GammaPeriods.k ↥(GammaPeriods.Weights.K N) = ↑(1 + N.totient / 2)
+GammaPeriods.Claims.lemma_3_1 {Γ J K : Type} [Group Γ] [Fintype J] [DecidableEq J] [Fintype K] [DecidableEq K]
+  (π : Γ →* Matrix J J GammaPeriods.Transport.Two.Q) (M : Matrix J J ℂ) (D : GammaPeriods.SNC.ComparisonDiagram K π M) :
+  GammaPeriods.Monodromy.O D.π D.P → GammaPeriods.Monodromy.O π M
+GammaPeriods.Claims.lemma_3_2 {J I : Type} [Fintype J] [DecidableEq J] {L : IntermediateField ℚ GammaPeriods.k}
+  [FiniteDimensional ℚ ↥L] {ρ : ↥L.fixingSubgroup →* Matrix J J GammaPeriods.Transport.Two.Q} {N : ℕ} [NeZero N]
+  {ζ : GammaPeriods.k} (p : GammaPeriods.Weights.U N → I → ℤ) (V : GammaPeriods.Transport.Two.CMFamily J I ζ)
+  (B :
+    ∀ (j : GammaPeriods.k →+* GammaPeriods.Transport.Two.C),
+      ∃ D, Nonempty (GammaPeriods.Transport.Two.DeRhamActions D V p))
+  (s : GammaPeriods.Transport.Two.TateSen) (hz : IsPrimitiveRoot ζ N) (τ : I)
+  (ht : ∀ (h : GammaPeriods.Weights.U N), p h τ = 1) (h : GammaPeriods.Weights.U N) :
+  ∃ f,
+    (∀ (t : ℂˣ),
+        f t ∈ GammaPeriods.Monodromy.Zariski.matrices (GammaPeriods.Monodromy.scalar GammaPeriods.Monodromy.bridge ρ)) ∧
+      (∀ (i j : J), ∃ q, ∀ (t : ℂˣ), Polynomial.eval (↑t) q = f t i j) ∧
+        (∀ (t : ℂˣ),
+            ((f t).mulVec fun i => (algebraMap GammaPeriods.k ℂ) (V.v τ i)) =
+              ↑t • fun i => (algebraMap GammaPeriods.k ℂ) (V.v τ i)) ∧
+          ∀ (a : I) (t : ℂˣ),
+            ((f t).mulVec fun i => (algebraMap GammaPeriods.k ℂ) (V.v a i)) =
+              ↑t ^ p h a • fun i => (algebraMap GammaPeriods.k ℂ) (V.v a i)
+GammaPeriods.Claims.lemma_4_1 {N : ℕ} [NeZero N] {T : GammaPeriods.Cyclotomic.Tensors N}
+  {S : Set GammaPeriods.Cyclotomic.Ambient} (realize : (u : T.Obj) → GammaPeriods.Cyclotomic.EigenTensor T S u)
+  (deligne : GammaPeriods.Cyclotomic.Deligne S) (u v : T.Obj) (e : T.p u = T.p v) :
+  ∃ a, a ≠ 0 ∧ T.P u / T.P v = (algebraMap GammaPeriods.k ℂ) a
+GammaPeriods.Claims.lemma_4_2 {N : ℕ} [NeZero N] [Fact (2 < N)] (T : GammaPeriods.Article.CMFacts N) :
+  (∀ (b : ℚ) (m : ℕ → ℚ),
+      GammaPeriods.Weights.profile b m = 0 →
+        ∃ a, a ≠ 0 ∧ GammaPeriods.Weights.A N b m = (algebraMap GammaPeriods.k ℂ) a) ∧
+    ∀ (v : ↥(GammaPeriods.Weights.D N)),
+      ∃ z,
+        z ≠ 0 ∧
+          z ∈ GammaPeriods.Article.F ∧
+            T.motives.data.comparison.QuotientProduct v z ∧
+              (↑v ∈ GammaPeriods.Weights.positive N →
+                  z ∈ GammaPeriods.KZ.periods ∧ T.motives.data.comparison.Product v z) ∧
+                ∀ (b : ℚ) (m : ℕ → ℚ),
+                  GammaPeriods.Weights.profile b m = (GammaPeriods.Weights.embed N) v →
+                    ∃ a, a ≠ 0 ∧ GammaPeriods.Weights.A N b m = (algebraMap GammaPeriods.k ℂ) a * z
+GammaPeriods.Claims.lemma_5_1 {N : ℕ} [NeZero N] [Fact (2 < N)] {C : GammaPeriods.Article.Catalogue}
+  (R : GammaPeriods.Article.ComparisonFacts C) (h : C.O) {ι : Type} (p : ι → GammaPeriods.Weights.Exps)
+  (e : LinearIndependent ℚ fun i => GammaPeriods.Weights.profile (p i).1 (p i).2) :
+  AlgebraicIndependent GammaPeriods.k fun i => GammaPeriods.Weights.A N (p i).1 (p i).2
+GammaPeriods.Claims.lemma_5_2 {I J : Type} [Fintype I] [Fintype J] {D : AddSubgroup (I → ℤ)} (B : Module.Basis J ℤ ↥D)
+  (sat : GammaPeriods.Descent.Pullback.Saturated D) (u : J → ℂˣ) (X : GammaPeriods.Descent.Pullback.L I) :
+  let A :=
+    IntermediateField.adjoin GammaPeriods.k
+      (Set.range fun i => GammaPeriods.Descent.Pullback.j (AddMonoidAlgebra.single ↑(B i) ↑(u i)));
+  IsAlgebraic (↥A) X →
+    X ∈ A ∧
+      ((∃ a ∈ GammaPeriods.Descent.poly I, GammaPeriods.Descent.Pullback.j a = X) →
+        X ∈
+          (GammaPeriods.Descent.coneEval GammaPeriods.k
+              (GammaPeriods.Descent.Pullback.mon (GammaPeriods.Descent.Pullback.extend B u))
+              (AddSubmonoid.nonneg (I → ℤ))).range)
+GammaPeriods.Claims.corollary_6_1 {C : GammaPeriods.Article.Catalogue} (R : GammaPeriods.Article.ComparisonFacts C)
+  (h : C.O) {ι κ : Type} (s : Finset ι) (q : ι → ℚ) (hq : ∀ i ∈ s, 0 < q i ∧ q i < 1) :
+  (∀ (m : ι → ℤ),
+      Module.finrank ↥GammaPeriods.Article.F ↥(↥GammaPeriods.Article.F)⟮∏ i ∈ s, GammaPeriods.G (q i) ^ m i⟯ =
+        (∑ i ∈ s, ↑(m i) * q i).den) ∧
+    ∀ (m : κ → ι → ℤ),
+      (Function.Injective fun a => Int.fract (∑ i ∈ s, ↑(m a i) * q i)) →
+        LinearIndependent ↥GammaPeriods.Article.F fun a => ∏ i ∈ s, GammaPeriods.G (q i) ^ m a i
+GammaPeriods.Claims.proposition_7_1 {C : GammaPeriods.Article.Catalogue} (R : GammaPeriods.Article.EffectiveFacts C)
+  (h : C.O) (T : GammaPeriods.Article.ArithmeticFacts C) (u : C.U) :
+  (∀ (x : ↥GammaPeriods.KZ.periods),
+      IsUnit x ↔ ∃ a, a ≠ 0 ∧ (algebraMap GammaPeriods.k ↥GammaPeriods.KZ.periods) a = x) ∧
+    Nonempty (GammaPeriods.kˣ ≃* (↥GammaPeriods.KZ.periods)ˣ)

@@ -1,0 +1,948 @@
+structure GammaPeriods.Article.Catalogue : Type 1
+number of parameters: 0
+fields:
+  GammaPeriods.Article.Catalogue.pieces : Set Article.Piece
+  GammaPeriods.Article.Catalogue.diagrams : Set Article.DiagramSum
+  GammaPeriods.Article.Catalogue.curve : (N : ℕ) →
+      [inst : NeZero N] → [inst_1 : Fact (2 < N)] → (S : Article.DiagramSum) → Article.Betti S.system N → Prop
+constructor:
+  GammaPeriods.Article.Catalogue.mk (pieces : Set Article.Piece) (diagrams : Set Article.DiagramSum)
+    (curve :
+      (N : ℕ) →
+        [inst : NeZero N] → [inst_1 : Fact (2 < N)] → (S : Article.DiagramSum) → Article.Betti S.system N → Prop) :
+    Article.Catalogue
+structure GammaPeriods.Article.ComparisonFacts (C : Article.Catalogue) : Prop
+number of parameters: 1
+fields:
+  GammaPeriods.Article.ComparisonFacts.hms : ∀ (v : ℝ), KZ.Vol v → ∃ P ∈ C.pieces, ↑v ∈ P.span
+  GammaPeriods.Article.ComparisonFacts.sums : ∀ (N : ℕ) [inst : NeZero N] [inst_1 : Fact (2 < N)]
+      (s : Finset Article.Piece), ↑s ⊆ C.pieces → ∃ S ∈ C.diagrams, (∃ B, C.curve N S B) ∧ ∀ P ∈ s, P.Summand S.system
+  GammaPeriods.Article.ComparisonFacts.genus : ∀ (N : ℕ) [inst : NeZero N] [inst_1 : Fact (2 < N)]
+      (S : Article.DiagramSum) (B : Article.Betti S.system N),
+      C.curve N S B → Module.finrank ℂ ↥B.B.D.W = (N - 1) * (N - 2) / 2
+  GammaPeriods.Article.ComparisonFacts.filtered : ∀ (N : ℕ) [inst : NeZero N] [inst_1 : Fact (2 < N)]
+      (S : Article.DiagramSum) (B : Article.Betti S.system N),
+      C.curve N S B → ∀ (j : k →+* Transport.Two.C), ∃ D, Nonempty (Article.Filtration B D)
+  GammaPeriods.Article.ComparisonFacts.tateSen : Transport.Two.TateSen
+constructor:
+  GammaPeriods.Article.ComparisonFacts.mk {C : Article.Catalogue}
+    (hms : ∀ (v : ℝ), KZ.Vol v → ∃ P ∈ C.pieces, ↑v ∈ P.span)
+    (sums :
+      ∀ (N : ℕ) [inst : NeZero N] [inst_1 : Fact (2 < N)] (s : Finset Article.Piece),
+        ↑s ⊆ C.pieces → ∃ S ∈ C.diagrams, (∃ B, C.curve N S B) ∧ ∀ P ∈ s, P.Summand S.system)
+    (genus :
+      ∀ (N : ℕ) [inst : NeZero N] [inst_1 : Fact (2 < N)] (S : Article.DiagramSum) (B : Article.Betti S.system N),
+        C.curve N S B → Module.finrank ℂ ↥B.B.D.W = (N - 1) * (N - 2) / 2)
+    (filtered :
+      ∀ (N : ℕ) [inst : NeZero N] [inst_1 : Fact (2 < N)] (S : Article.DiagramSum) (B : Article.Betti S.system N),
+        C.curve N S B → ∀ (j : k →+* Transport.Two.C), ∃ D, Nonempty (Article.Filtration B D))
+    (tateSen : Transport.Two.TateSen) : Article.ComparisonFacts C
+structure GammaPeriods.Article.EffectiveFacts (C : Article.Catalogue) : Prop
+number of parameters: 1
+fields:
+  GammaPeriods.Article.EffectiveFacts.hms : ∀ (v : ℝ), KZ.Vol v → ∃ P ∈ C.pieces, ↑v ∈ P.span
+  GammaPeriods.Article.EffectiveFacts.sums : ∀ (s : Finset Article.Piece),
+      ↑s ⊆ C.pieces → ∃ S ∈ C.diagrams, ∀ P ∈ s, P.Summand S.system
+constructor:
+  GammaPeriods.Article.EffectiveFacts.mk {C : Article.Catalogue}
+    (hms : ∀ (v : ℝ), KZ.Vol v → ∃ P ∈ C.pieces, ↑v ∈ P.span)
+    (sums : ∀ (s : Finset Article.Piece), ↑s ⊆ C.pieces → ∃ S ∈ C.diagrams, ∀ P ∈ s, P.Summand S.system) :
+    Article.EffectiveFacts C
+structure GammaPeriods.Article.CMFacts (N : ℕ) [NeZero N] [Fact (2 < N)] : Type 1
+number of parameters: 3
+fields:
+  GammaPeriods.Article.CMFacts.tensors : Cyclotomic.Tensors N
+  GammaPeriods.Article.CMFacts.ambient : Set Cyclotomic.Ambient
+  GammaPeriods.Article.CMFacts.realization : (u : self.tensors.Obj) → Cyclotomic.EigenTensor self.tensors self.ambient u
+  GammaPeriods.Article.CMFacts.absoluteHodge : Cyclotomic.Deligne self.ambient
+  GammaPeriods.Article.CMFacts.effective : Set Cyclotomic.Effective
+  GammaPeriods.Article.CMFacts.hms : Cyclotomic.HMS self.effective
+  GammaPeriods.Article.CMFacts.cmTypes : Cyclotomic.CMTypes self.tensors self.effective
+  GammaPeriods.Article.CMFacts.jacobian : Cyclotomic.AbelJacobi self.tensors
+constructor:
+  GammaPeriods.Article.CMFacts.mk {N : ℕ} [NeZero N] [Fact (2 < N)] (tensors : Cyclotomic.Tensors N)
+    (ambient : Set Cyclotomic.Ambient) (realization : (u : tensors.Obj) → Cyclotomic.EigenTensor tensors ambient u)
+    (absoluteHodge : Cyclotomic.Deligne ambient) (effective : Set Cyclotomic.Effective) (hms : Cyclotomic.HMS effective)
+    (cmTypes : Cyclotomic.CMTypes tensors effective) (jacobian : Cyclotomic.AbelJacobi tensors) : Article.CMFacts N
+structure GammaPeriods.Article.ArithmeticFacts (C : Article.Catalogue) : Type
+number of parameters: 1
+fields:
+  GammaPeriods.Article.ArithmeticFacts.smooth : ℕ → ℕ → Frobenius.Stratum → Prop
+  GammaPeriods.Article.ArithmeticFacts.spreading : ∀ S ∈ C.diagrams,
+      ∃ A,
+        ∀ (i : A.I) (p : ℕ) (hp : p < A.a i) (t : (A.strata i p hp).index),
+          self.smooth A.q (A.a i - p) ((A.strata i p hp).terms t)
+  GammaPeriods.Article.ArithmeticFacts.weilII : ∀ (q j : ℕ) (T : Frobenius.Stratum), self.smooth q j T → T.weil q j
+constructor:
+  GammaPeriods.Article.ArithmeticFacts.mk {C : Article.Catalogue} (smooth : ℕ → ℕ → Frobenius.Stratum → Prop)
+    (spreading :
+      ∀ S ∈ C.diagrams,
+        ∃ A,
+          ∀ (i : A.I) (p : ℕ) (hp : p < A.a i) (t : (A.strata i p hp).index),
+            smooth A.q (A.a i - p) ((A.strata i p hp).terms t))
+    (weilII : ∀ (q j : ℕ) (T : Frobenius.Stratum), smooth q j T → T.weil q j) : Article.ArithmeticFacts C
+def GammaPeriods.Article.Catalogue.O : Article.Catalogue → Prop :=
+fun C => ∀ S ∈ C.diagrams, Monodromy.O S.R.π S.R.P
+def GammaPeriods.Article.Catalogue.U : Article.Catalogue → Prop :=
+fun C => ∀ S ∈ C.diagrams, Monodromy.Zariski.bound (Monodromy.scalar Monodromy.bridge S.R.π) S.R.P
+def GammaPeriods.Monodromy.O : {Γ J : Type} →
+  [inst : Group Γ] →
+    [inst_1 : Fintype J] → [inst_2 : DecidableEq J] → (Γ →* Matrix J J Transport.Two.Q) → Matrix J J ℂ → Prop :=
+fun {Γ J} [Group Γ] [Fintype J] [DecidableEq J] π P =>
+  ∃ s,
+    (∀ (x : Matrix J J Transport.Two.C), Monodromy.G₂ π x ↔ Monodromy.equations s x) ∧
+      ∀ (f : MvPolynomial (J × J) k),
+        (MvPolynomial.aeval (entries P)) f = 0 →
+          ∀ (g : Matrix J J ℂ), Monodromy.equations s g → (MvPolynomial.aeval (entries (g * P))) f = 0
+def GammaPeriods.Monodromy.G₂ : {Γ J : Type} →
+  [inst : Group Γ] →
+    [inst_1 : Fintype J] →
+      [inst_2 : DecidableEq J] → (Γ →* Matrix J J Transport.Two.Q) → Matrix J J Transport.Two.C → Prop :=
+fun {Γ J} [Group Γ] [Fintype J] [DecidableEq J] π x =>
+  IsUnit x ∧
+    ∀ (H : Subgroup Γ),
+      H.FiniteIndex →
+        ∀ (f : MvPolynomial (J × J) Transport.Two.Q),
+          (∀ g ∈ H, (MvPolynomial.eval (Monodromy.coords (π g))) f = 0) →
+            (MvPolynomial.aeval (Monodromy.coords x)) f = 0
+def GammaPeriods.Monodromy.equations : {J : Type} →
+  [Fintype J] →
+    [DecidableEq J] →
+      {F : Type} → [inst : Field F] → [CharZero F] → Set (MvPolynomial (J × J) ℚ) → Matrix J J F → Prop :=
+fun {J} [Fintype J] [DecidableEq J] {F} [Field F] [CharZero F] s x =>
+  IsUnit x ∧ ∀ f ∈ s, (MvPolynomial.aeval (Monodromy.coords x)) f = 0
+def GammaPeriods.Monodromy.Zariski.groupPoints : {Γ J : Type} →
+  [inst : Group Γ] →
+    [inst_1 : Fintype J] → [inst_2 : DecidableEq J] → (Γ →* Matrix J J ℂ) → Set (Monodromy.Zariski.GeneralLinear J) :=
+fun {Γ J} [Group Γ] [Fintype J] [DecidableEq J] ρ =>
+  connectedComponentIn (closure (Set.range (Monodromy.Zariski.point ρ))) 1
+def GammaPeriods.Monodromy.Zariski.bound : {Γ J : Type} →
+  [inst : Group Γ] → [inst_1 : Fintype J] → [inst_2 : DecidableEq J] → (Γ →* Matrix J J ℂ) → Matrix J J ℂ → Prop :=
+fun {Γ J} [Group Γ] [Fintype J] [DecidableEq J] ρ P =>
+  Algebra.trdeg k ↥(IntermediateField.adjoin k (Set.range (entries P))) ≤ Monodromy.Zariski.dimension ρ
+def GammaPeriods.Monodromy.Zariski.dimension : {Γ J : Type} →
+  [inst : Group Γ] → [inst_1 : Fintype J] → [inst_2 : DecidableEq J] → (Γ →* Matrix J J ℂ) → Cardinal.{0} :=
+fun {Γ J} [Group Γ] [Fintype J] [DecidableEq J] ρ =>
+  Algebra.trdeg ℂ ↥(Monodromy.functions (Monodromy.Zariski.matrices ρ))
+structure GammaPeriods.Article.Piece : Type
+number of parameters: 0
+fields:
+  GammaPeriods.Article.Piece.d : ℕ
+  GammaPeriods.Article.Piece.matrix : Matrix (Fin self.d) (Fin self.d) ℂ
+constructor:
+  GammaPeriods.Article.Piece.mk (d : ℕ) (matrix : Matrix (Fin d) (Fin d) ℂ) : Article.Piece
+def GammaPeriods.Article.Piece.Summand : Article.Piece → Article.System → Prop :=
+fun P S => ∃ f, ∀ (i j : Fin P.d), S.M (f i) (f j) = P.matrix i j
+structure GammaPeriods.Article.DiagramSum : Type 1
+number of parameters: 0
+fields:
+  GammaPeriods.Article.DiagramSum.L : IntermediateField ℚ k
+  GammaPeriods.Article.DiagramSum.finite : FiniteDimensional ℚ ↥self.L
+  GammaPeriods.Article.DiagramSum.J : Type
+  GammaPeriods.Article.DiagramSum.fin : Fintype self.J
+  GammaPeriods.Article.DiagramSum.dec : DecidableEq self.J
+  GammaPeriods.Article.DiagramSum.K : Type
+  GammaPeriods.Article.DiagramSum.finK : Fintype self.K
+  GammaPeriods.Article.DiagramSum.decK : DecidableEq self.K
+  GammaPeriods.Article.DiagramSum.M : Matrix self.J self.J ℂ
+  GammaPeriods.Article.DiagramSum.ρ : ↥self.L.fixingSubgroup →* Matrix self.J self.J Transport.Two.Q
+  GammaPeriods.Article.DiagramSum.R : SNC.ComparisonDiagram self.K self.ρ self.M
+constructor:
+  GammaPeriods.Article.DiagramSum.mk (L : IntermediateField ℚ k) [finite : FiniteDimensional ℚ ↥L] (J : Type)
+    [fin : Fintype J] [dec : DecidableEq J] (K : Type) [finK : Fintype K] [decK : DecidableEq K] (M : Matrix J J ℂ)
+    (ρ : ↥L.fixingSubgroup →* Matrix J J Transport.Two.Q) (R : SNC.ComparisonDiagram K ρ M) : Article.DiagramSum
+structure GammaPeriods.SNC.ComparisonDiagram {J Γ : Type} [Group Γ] (K : Type) [Fintype K] [DecidableEq K] [Fintype J]
+  [DecidableEq J] (ρ : Γ →* Matrix J J Transport.Two.Q) (M : Matrix J J ℂ) : Type 1
+number of parameters: 10
+fields:
+  GammaPeriods.SNC.ComparisonDiagram.B : SNC.SumDiagram J K
+  GammaPeriods.SNC.ComparisonDiagram.P : Matrix K K ℂ
+  GammaPeriods.SNC.ComparisonDiagram.π : Γ →* Matrix K K Transport.Two.Q
+  GammaPeriods.SNC.ComparisonDiagram.invertible : IsUnit self.P.det
+  GammaPeriods.SNC.ComparisonDiagram.tate : self.P self.B.t self.B.t = 2 * ↑Real.pi * Complex.I
+  GammaPeriods.SNC.ComparisonDiagram.single : ∀ (γ : Γ) (j : K), j ≠ self.B.t → self.π γ self.B.t j = 0
+  GammaPeriods.SNC.ComparisonDiagram.stable : ∀ (γ : Γ) (i : J), ∀ j ∉ Set.range ⇑self.B.ι, self.π γ (self.B.ι i) j = 0
+  GammaPeriods.SNC.ComparisonDiagram.comparison : SNC.Squares self.B self.P M (self.P self.B.t self.B.t)
+  GammaPeriods.SNC.ComparisonDiagram.action : (γ : Γ) → SNC.Squares self.B (self.π γ) (ρ γ) (self.π γ self.B.t self.B.t)
+constructor:
+  GammaPeriods.SNC.ComparisonDiagram.mk {J Γ : Type} [Group Γ] {K : Type} [Fintype K] [DecidableEq K] [Fintype J]
+    [DecidableEq J] {ρ : Γ →* Matrix J J Transport.Two.Q} {M : Matrix J J ℂ} (B : SNC.SumDiagram J K) (P : Matrix K K ℂ)
+    (π : Γ →* Matrix K K Transport.Two.Q) (invertible : IsUnit P.det) (tate : P B.t B.t = 2 * ↑Real.pi * Complex.I)
+    (single : ∀ (γ : Γ) (j : K), j ≠ B.t → π γ B.t j = 0)
+    (stable : ∀ (γ : Γ) (i : J), ∀ j ∉ Set.range ⇑B.ι, π γ (B.ι i) j = 0) (comparison : SNC.Squares B P M (P B.t B.t))
+    (action : (γ : Γ) → SNC.Squares B (π γ) (ρ γ) (π γ B.t B.t)) : SNC.ComparisonDiagram K ρ M
+structure GammaPeriods.SNC.SumDiagram (J K : Type) : Type 1
+number of parameters: 2
+fields:
+  GammaPeriods.SNC.SumDiagram.I : Type
+  GammaPeriods.SNC.SumDiagram.n : self.I → ℕ
+  GammaPeriods.SNC.SumDiagram.equiv : J ≃ (i : self.I) × Fin (self.n i)
+  GammaPeriods.SNC.SumDiagram.D : (i : self.I) → SNC.Diagram ℚ (Fin (self.n i) → ℚ)
+  GammaPeriods.SNC.SumDiagram.ι : J ↪ K
+  GammaPeriods.SNC.SumDiagram.t : K
+constructor:
+  GammaPeriods.SNC.SumDiagram.mk {J K : Type} (I : Type) (n : I → ℕ) (equiv : J ≃ (i : I) × Fin (n i))
+    (D : (i : I) → SNC.Diagram ℚ (Fin (n i) → ℚ)) (ι : J ↪ K) (t : K) : SNC.SumDiagram J K
+structure GammaPeriods.SNC.Squares {F J K : Type} [Field F] [Algebra ℚ F] [DecidableEq K] (S : SNC.SumDiagram J K)
+  (A : Matrix K K F) (M : Matrix J J F) (c : F) : Type
+number of parameters: 10
+fields:
+  GammaPeriods.SNC.Squares.block : ∀ (i j : J), (S.equiv i).fst ≠ (S.equiv j).fst → M i j = 0
+  GammaPeriods.SNC.Squares.across : ∀ (i j : J), (S.equiv i).fst ≠ (S.equiv j).fst → A (S.ι i) (S.ι j) = 0
+  GammaPeriods.SNC.Squares.sq : (a : S.I) →
+      SNC.Square (S.D a) (fun i j => M (S.equiv.symm ⟨a, i⟩) (S.equiv.symm ⟨a, j⟩)) c
+  GammaPeriods.SNC.Squares.basis : (a : S.I) → (S.D a).R →ₗ[ℚ] K → F
+  GammaPeriods.SNC.Squares.adapted : ∀ (a : S.I) (i : Fin (S.n a)),
+      (self.basis a) ((S.D a).toAbs (Pi.single i 1)) = fun l => if S.ι (S.equiv.symm ⟨a, i⟩) = l then 1 else 0
+  GammaPeriods.SNC.Squares.matrix : ∀ (a : S.I) (j : Fin (S.n a)),
+      (LinearMap.liftBaseChange F (self.basis a)) ((self.sq a).abs (1 ⊗ₜ[ℚ] (S.D a).toAbs (Pi.single j 1))) =
+        A.col (S.ι (S.equiv.symm ⟨a, j⟩))
+constructor:
+  GammaPeriods.SNC.Squares.mk {F J K : Type} [Field F] [Algebra ℚ F] [DecidableEq K] {S : SNC.SumDiagram J K}
+    {A : Matrix K K F} {M : Matrix J J F} {c : F} (block : ∀ (i j : J), (S.equiv i).fst ≠ (S.equiv j).fst → M i j = 0)
+    (across : ∀ (i j : J), (S.equiv i).fst ≠ (S.equiv j).fst → A (S.ι i) (S.ι j) = 0)
+    (sq : (a : S.I) → SNC.Square (S.D a) (fun i j => M (S.equiv.symm ⟨a, i⟩) (S.equiv.symm ⟨a, j⟩)) c)
+    (basis : (a : S.I) → (S.D a).R →ₗ[ℚ] K → F)
+    (adapted :
+      ∀ (a : S.I) (i : Fin (S.n a)),
+        (basis a) ((S.D a).toAbs (Pi.single i 1)) = fun l => if S.ι (S.equiv.symm ⟨a, i⟩) = l then 1 else 0)
+    (matrix :
+      ∀ (a : S.I) (j : Fin (S.n a)),
+        (LinearMap.liftBaseChange F (basis a)) ((sq a).abs (1 ⊗ₜ[ℚ] (S.D a).toAbs (Pi.single j 1))) =
+          A.col (S.ι (S.equiv.symm ⟨a, j⟩))) :
+    SNC.Squares S A M c
+structure GammaPeriods.SNC.Square {F : Type} [Field F] [Algebra ℚ F] {n : ℕ} (D : SNC.Diagram ℚ (Fin n → ℚ))
+  (M : Matrix (Fin n) (Fin n) F) (c : F) : Type
+number of parameters: 7
+fields:
+  GammaPeriods.SNC.Square.abs : Module.End F (TensorProduct ℚ F D.R)
+  GammaPeriods.SNC.Square.pair : Module.End F (TensorProduct ℚ F D.V)
+  GammaPeriods.SNC.Square.chart : Module.End F (TensorProduct ℚ F D.O)
+  GammaPeriods.SNC.Square.first : ∀ (x : TensorProduct ℚ F D.V),
+      self.abs ((LinearMap.baseChange F D.f) x) = (LinearMap.baseChange F D.f) (self.pair x)
+  GammaPeriods.SNC.Square.second : ∀ (x : TensorProduct ℚ F D.V),
+      self.chart ((LinearMap.baseChange F D.g) x) = (LinearMap.baseChange F D.g) (self.pair x)
+  GammaPeriods.SNC.Square.kunneth : ∀ (j : Fin n),
+      self.chart (1 ⊗ₜ[ℚ] ↑(D.kunneth.top (Pi.single j 1))) =
+        ∑ i, ((∏ x, c) * M i j) ⊗ₜ[ℚ] ↑(D.kunneth.top (Pi.single i 1))
+constructor:
+  GammaPeriods.SNC.Square.mk {F : Type} [Field F] [Algebra ℚ F] {n : ℕ} {D : SNC.Diagram ℚ (Fin n → ℚ)}
+    {M : Matrix (Fin n) (Fin n) F} {c : F} (abs : Module.End F (TensorProduct ℚ F D.R))
+    (pair : Module.End F (TensorProduct ℚ F D.V)) (chart : Module.End F (TensorProduct ℚ F D.O))
+    (first :
+      ∀ (x : TensorProduct ℚ F D.V), abs ((LinearMap.baseChange F D.f) x) = (LinearMap.baseChange F D.f) (pair x))
+    (second :
+      ∀ (x : TensorProduct ℚ F D.V), chart ((LinearMap.baseChange F D.g) x) = (LinearMap.baseChange F D.g) (pair x))
+    (kunneth :
+      ∀ (j : Fin n),
+        chart (1 ⊗ₜ[ℚ] ↑(D.kunneth.top (Pi.single j 1))) =
+          ∑ i, ((∏ x, c) * M i j) ⊗ₜ[ℚ] ↑(D.kunneth.top (Pi.single i 1))) :
+    SNC.Square D M c
+structure GammaPeriods.SNC.Diagram (K W : Type) [Field K] [AddCommGroup W] [Module K W] : Type 1
+number of parameters: 5
+fields:
+  GammaPeriods.SNC.Diagram.b : ℕ
+  GammaPeriods.SNC.Diagram.l : List (Fin self.b)
+  GammaPeriods.SNC.Diagram.A : Type
+  GammaPeriods.SNC.Diagram.B : Type
+  GammaPeriods.SNC.Diagram.R : Type
+  GammaPeriods.SNC.Diagram.V : Type
+  GammaPeriods.SNC.Diagram.O : Type
+  GammaPeriods.SNC.Diagram.a₁ : AddCommGroup self.A
+  GammaPeriods.SNC.Diagram.a₂ : Module K self.A
+  GammaPeriods.SNC.Diagram.b₁ : AddCommGroup self.B
+  GammaPeriods.SNC.Diagram.b₂ : Module K self.B
+  GammaPeriods.SNC.Diagram.r₁ : AddCommGroup self.R
+  GammaPeriods.SNC.Diagram.r₂ : Module K self.R
+  GammaPeriods.SNC.Diagram.v₁ : AddCommGroup self.V
+  GammaPeriods.SNC.Diagram.v₂ : Module K self.V
+  GammaPeriods.SNC.Diagram.o₁ : AddCommGroup self.O
+  GammaPeriods.SNC.Diagram.o₂ : Module K self.O
+  GammaPeriods.SNC.Diagram.left : Fin self.b → Module.End K self.A
+  GammaPeriods.SNC.Diagram.right : Fin self.b → Module.End K self.B
+  GammaPeriods.SNC.Diagram.prev : SNC.Cover self.left self.l
+  GammaPeriods.SNC.Diagram.next : SNC.Cover self.right self.l
+  GammaPeriods.SNC.Diagram.pair : Fin self.b → Module.End K self.V
+  GammaPeriods.SNC.Diagram.abs : Fin self.b → Module.End K self.R
+  GammaPeriods.SNC.Diagram.chart : Fin self.b → Module.End K self.O
+  GammaPeriods.SNC.Diagram.comV : ∀ (i j : Fin self.b), Commute (self.pair i) (self.pair j)
+  GammaPeriods.SNC.Diagram.comR : ∀ (i j : Fin self.b), Commute (self.abs i) (self.abs j)
+  GammaPeriods.SNC.Diagram.idemV : ∀ (i : Fin self.b), self.pair i * self.pair i = self.pair i
+  GammaPeriods.SNC.Diagram.idemR : ∀ (i : Fin self.b), self.abs i * self.abs i = self.abs i
+  GammaPeriods.SNC.Diagram.a : self.A →ₗ[K] self.V
+  GammaPeriods.SNC.Diagram.f : self.V →ₗ[K] self.R
+  GammaPeriods.SNC.Diagram.g : self.V →ₗ[K] self.O
+  GammaPeriods.SNC.Diagram.c : self.R →ₗ[K] self.B
+  GammaPeriods.SNC.Diagram.exact₁ : Function.Exact ⇑self.a ⇑self.f
+  GammaPeriods.SNC.Diagram.exact₂ : Function.Exact ⇑self.f ⇑self.c
+  GammaPeriods.SNC.Diagram.ha : ∀ (x : self.A),
+      (SNC.eps self.pair self.l) (self.a x) = self.a ((SNC.eps self.left self.l) x)
+  GammaPeriods.SNC.Diagram.hf : ∀ (x : self.V),
+      self.f ((SNC.eps self.pair self.l) x) = (SNC.eps self.abs self.l) (self.f x)
+  GammaPeriods.SNC.Diagram.hg : ∀ (x : self.V),
+      self.g ((SNC.eps self.pair self.l) x) = (SNC.eps self.chart self.l) (self.g x)
+  GammaPeriods.SNC.Diagram.hc : ∀ (x : self.R),
+      self.c ((SNC.eps self.abs self.l) x) = (SNC.eps self.right self.l) (self.c x)
+  GammaPeriods.SNC.Diagram.stalks : SNC.Stalks self.g
+  GammaPeriods.SNC.Diagram.kunneth : SNC.Kunneth self.chart self.l W
+constructor:
+  GammaPeriods.SNC.Diagram.mk {K W : Type} [Field K] [AddCommGroup W] [Module K W] (b : ℕ) (l : List (Fin b))
+    (A B R V O : Type) [a₁ : AddCommGroup A] [a₂ : Module K A] [b₁ : AddCommGroup B] [b₂ : Module K B]
+    [r₁ : AddCommGroup R] [r₂ : Module K R] [v₁ : AddCommGroup V] [v₂ : Module K V] [o₁ : AddCommGroup O]
+    [o₂ : Module K O] (left : Fin b → Module.End K A) (right : Fin b → Module.End K B) (prev : SNC.Cover left l)
+    (next : SNC.Cover right l) (pair : Fin b → Module.End K V) (abs : Fin b → Module.End K R)
+    (chart : Fin b → Module.End K O) (comV : ∀ (i j : Fin b), Commute (pair i) (pair j))
+    (comR : ∀ (i j : Fin b), Commute (abs i) (abs j)) (idemV : ∀ (i : Fin b), pair i * pair i = pair i)
+    (idemR : ∀ (i : Fin b), abs i * abs i = abs i) (a : A →ₗ[K] V) (f : V →ₗ[K] R) (g : V →ₗ[K] O) (c : R →ₗ[K] B)
+    (exact₁ : Function.Exact ⇑a ⇑f) (exact₂ : Function.Exact ⇑f ⇑c)
+    (ha : ∀ (x : A), (SNC.eps pair l) (a x) = a ((SNC.eps left l) x))
+    (hf : ∀ (x : V), f ((SNC.eps pair l) x) = (SNC.eps abs l) (f x))
+    (hg : ∀ (x : V), g ((SNC.eps pair l) x) = (SNC.eps chart l) (g x))
+    (hc : ∀ (x : R), c ((SNC.eps abs l) x) = (SNC.eps right l) (c x)) (stalks : SNC.Stalks g)
+    (kunneth : SNC.Kunneth chart l W) : SNC.Diagram K W
+structure GammaPeriods.SNC.Cover {I K V : Type} [Field K] [AddCommGroup V] [Module K V] (r : I → Module.End K V)
+  (l : List I) : Type 1
+number of parameters: 8
+fields:
+  GammaPeriods.SNC.Cover.hc : ∀ (i j : I), Commute (r i) (r j)
+  GammaPeriods.SNC.Cover.hi : ∀ (i : I), r i * r i = r i
+  GammaPeriods.SNC.Cover.d : ℕ
+  GammaPeriods.SNC.Cover.F : ℕ → Submodule K V
+  GammaPeriods.SNC.Cover.start : self.F 0 = ⊤
+  GammaPeriods.SNC.Cover.stop : self.F self.d = ⊥
+  GammaPeriods.SNC.Cover.stable : ∀ (n : ℕ) (i : I), ∀ v ∈ self.F n, (r i) v ∈ self.F n
+  GammaPeriods.SNC.Cover.W : Type
+  GammaPeriods.SNC.Cover.add : AddCommGroup self.W
+  GammaPeriods.SNC.Cover.mod : Module K self.W
+  GammaPeriods.SNC.Cover.e : I → Module.End K self.W
+  GammaPeriods.SNC.Cover.commute : ∀ (i j : I), Commute (self.e i) (self.e j)
+  GammaPeriods.SNC.Cover.basis : Set self.W
+  GammaPeriods.SNC.Cover.span : Submodule.span K self.basis = ⊤
+  GammaPeriods.SNC.Cover.strata : ∀ w ∈ self.basis,
+      ∃ i ∈ l, (ContinuousMap.id SNC.Cross).Homotopic (ContinuousMap.const SNC.Cross SNC.base) → (self.e i) w = w
+  GammaPeriods.SNC.Cover.Z : ℕ → Submodule K self.W
+  GammaPeriods.SNC.Cover.invariant : ∀ (n : ℕ) (i : I), ∀ w ∈ self.Z n, (self.e i) w ∈ self.Z n
+  GammaPeriods.SNC.Cover.proj : ℕ → self.W →ₗ[K] V
+  GammaPeriods.SNC.Cover.lift : ∀ n < self.d, ∀ v ∈ self.F n, ∃ w ∈ self.Z n, v - (self.proj n) w ∈ self.F (n + 1)
+  GammaPeriods.SNC.Cover.equivariant : ∀ n < self.d,
+      ∀ (i : I), ∀ w ∈ self.Z n, (r i) ((self.proj n) w) - (self.proj n) ((self.e i) w) ∈ self.F (n + 1)
+constructor:
+  GammaPeriods.SNC.Cover.mk {I K V : Type} [Field K] [AddCommGroup V] [Module K V] {r : I → Module.End K V} {l : List I}
+    (hc : ∀ (i j : I), Commute (r i) (r j)) (hi : ∀ (i : I), r i * r i = r i) (d : ℕ) (F : ℕ → Submodule K V)
+    (start : F 0 = ⊤) (stop : F d = ⊥) (stable : ∀ (n : ℕ) (i : I), ∀ v ∈ F n, (r i) v ∈ F n) (W : Type)
+    [add : AddCommGroup W] [mod : Module K W] (e : I → Module.End K W) (commute : ∀ (i j : I), Commute (e i) (e j))
+    (basis : Set W) (span : Submodule.span K basis = ⊤)
+    (strata :
+      ∀ w ∈ basis,
+        ∃ i ∈ l, (ContinuousMap.id SNC.Cross).Homotopic (ContinuousMap.const SNC.Cross SNC.base) → (e i) w = w)
+    (Z : ℕ → Submodule K W) (invariant : ∀ (n : ℕ) (i : I), ∀ w ∈ Z n, (e i) w ∈ Z n) (proj : ℕ → W →ₗ[K] V)
+    (lift : ∀ n < d, ∀ v ∈ F n, ∃ w ∈ Z n, v - (proj n) w ∈ F (n + 1))
+    (equivariant : ∀ n < d, ∀ (i : I), ∀ w ∈ Z n, (r i) ((proj n) w) - (proj n) ((e i) w) ∈ F (n + 1)) : SNC.Cover r l
+structure GammaPeriods.SNC.Stalks {K V : Type} [Field K] [AddCommGroup V] [Module K V] {W : Type} [AddCommGroup W]
+  [Module K W] (f : V →ₗ[K] W) : Type 1
+number of parameters: 9
+fields:
+  GammaPeriods.SNC.Stalks.P : Type
+  GammaPeriods.SNC.Stalks.normal : self.P → Type
+  GammaPeriods.SNC.Stalks.nonempty : ∀ (p : self.P), Nonempty (self.normal p)
+  GammaPeriods.SNC.Stalks.radius : (p : self.P) → self.normal p → ℝ
+  GammaPeriods.SNC.Stalks.Y : self.P → Type
+  GammaPeriods.SNC.Stalks.top : (p : self.P) → TopologicalSpace (self.Y p)
+  GammaPeriods.SNC.Stalks.localGroup : self.P → Bool → Type
+  GammaPeriods.SNC.Stalks.homotopy : ∀ (p : self.P) (o : Bool),
+      (SNC.Negligible fun x => SNC.boundary x.1) → Subsingleton (self.localGroup p o)
+  GammaPeriods.SNC.Stalks.criterion : (∀ (p : self.P) (o : Bool), Subsingleton (self.localGroup p o)) →
+      Function.Bijective ⇑f
+constructor:
+  GammaPeriods.SNC.Stalks.mk {K V : Type} [Field K] [AddCommGroup V] [Module K V] {W : Type} [AddCommGroup W]
+    [Module K W] {f : V →ₗ[K] W} (P : Type) (normal : P → Type) [nonempty : ∀ (p : P), Nonempty (normal p)]
+    (radius : (p : P) → normal p → ℝ) (Y : P → Type) [top : (p : P) → TopologicalSpace (Y p)]
+    (localGroup : P → Bool → Type)
+    (homotopy : ∀ (p : P) (o : Bool), (SNC.Negligible fun x => SNC.boundary x.1) → Subsingleton (localGroup p o))
+    (criterion : (∀ (p : P) (o : Bool), Subsingleton (localGroup p o)) → Function.Bijective ⇑f) : SNC.Stalks f
+structure GammaPeriods.SNC.Kunneth {I K V : Type} [Field K] [AddCommGroup V] [Module K V] (r : I → Module.End K V)
+  (l : List I) (W : Type) [AddCommGroup W] [Module K W] : Type
+number of parameters: 11
+fields:
+  GammaPeriods.SNC.Kunneth.pieces : Set I → Submodule K V
+  GammaPeriods.SNC.Kunneth.sum : ⨆ s, self.pieces s = ⊤
+  GammaPeriods.SNC.Kunneth.action : ∀ (s : Set I),
+      ∀ x ∈ self.pieces s, ∀ (i : I), (i ∈ s → (r i) x = 0) ∧ (i ∉ s → (r i) x = x)
+  GammaPeriods.SNC.Kunneth.commute : ∀ (i j : I), Commute (r i) (r j)
+  GammaPeriods.SNC.Kunneth.all : ∀ (i : I), i ∈ l
+  GammaPeriods.SNC.Kunneth.top : W ≃ₗ[K] ↥(self.pieces Set.univ)
+constructor:
+  GammaPeriods.SNC.Kunneth.mk {I K V : Type} [Field K] [AddCommGroup V] [Module K V] {r : I → Module.End K V}
+    {l : List I} {W : Type} [AddCommGroup W] [Module K W] (pieces : Set I → Submodule K V) (sum : ⨆ s, pieces s = ⊤)
+    (action : ∀ (s : Set I), ∀ x ∈ pieces s, ∀ (i : I), (i ∈ s → (r i) x = 0) ∧ (i ∉ s → (r i) x = x))
+    (commute : ∀ (i j : I), Commute (r i) (r j)) (all : ∀ (i : I), i ∈ l) (top : W ≃ₗ[K] ↥(pieces Set.univ)) :
+    SNC.Kunneth r l W
+structure GammaPeriods.Article.Betti (S : Article.System) (N : ℕ) [NeZero N] [Fact (2 < N)] : Type
+number of parameters: 4
+fields:
+  GammaPeriods.Article.Betti.z : k
+  GammaPeriods.Article.Betti.primitive : IsPrimitiveRoot self.z N
+  GammaPeriods.Article.Betti.B : Fermat.CurveH1 N ((algebraMap k ℂ) self.z)
+  GammaPeriods.Article.Betti.R : Article.Block S.J self.B
+  GammaPeriods.Article.Betti.t : S.J
+  GammaPeriods.Article.Betti.d : Fermat.Hol N → S.J → k
+  GammaPeriods.Article.Betti.comparison : ∀ (i : Fermat.Hol N),
+      (S.M.mulVec fun j => (algebraMap k ℂ) (self.d i j)) = self.R.ι (self.B.D.form i)
+  GammaPeriods.Article.Betti.tate : S.M.col self.t = (2 * ↑Real.pi * Complex.I) • Pi.single self.t 1
+constructor:
+  GammaPeriods.Article.Betti.mk {S : Article.System} {N : ℕ} [NeZero N] [Fact (2 < N)] (z : k)
+    (primitive : IsPrimitiveRoot z N) (B : Fermat.CurveH1 N ((algebraMap k ℂ) z)) (R : Article.Block S.J B) (t : S.J)
+    (d : Fermat.Hol N → S.J → k)
+    (comparison : ∀ (i : Fermat.Hol N), (S.M.mulVec fun j => (algebraMap k ℂ) (d i j)) = R.ι (B.D.form i))
+    (tate : S.M.col t = (2 * ↑Real.pi * Complex.I) • Pi.single t 1) : Article.Betti S N
+structure GammaPeriods.Article.Block {N : ℕ} [NeZero N] [Fact (2 < N)] {ζ : ℂ} (J : Type) [Fintype J]
+  (B : Fermat.CurveH1 N ζ) : Type
+number of parameters: 7
+fields:
+  GammaPeriods.Article.Block.ι : (Fin B.n → ℂ) →ₗ[ℂ] J → ℂ
+  GammaPeriods.Article.Block.π : Matrix (Fin B.n) J k
+  GammaPeriods.Article.Block.left : ∀ (v : Fin B.n → ℂ), (self.π.map ⇑(algebraMap k ℂ)).mulVec (self.ι v) = v
+  GammaPeriods.Article.Block.T : Matrix J J k
+  GammaPeriods.Article.Block.X : Matrix J J k
+  GammaPeriods.Article.Block.Y : Matrix J J k
+  GammaPeriods.Article.Block.pr : ∀ (w : J → ℂ),
+      (self.T.map ⇑(algebraMap k ℂ)).mulVec w = self.ι ((self.π.map ⇑(algebraMap k ℂ)).mulVec w)
+  GammaPeriods.Article.Block.hx : ∀ (w : J → ℂ),
+      (self.π.map ⇑(algebraMap k ℂ)).mulVec ((self.X.map ⇑(algebraMap k ℂ)).mulVec w) =
+        B.D.X ((self.π.map ⇑(algebraMap k ℂ)).mulVec w)
+  GammaPeriods.Article.Block.hy : ∀ (w : J → ℂ),
+      (self.π.map ⇑(algebraMap k ℂ)).mulVec ((self.Y.map ⇑(algebraMap k ℂ)).mulVec w) =
+        B.D.Y ((self.π.map ⇑(algebraMap k ℂ)).mulVec w)
+constructor:
+  GammaPeriods.Article.Block.mk {N : ℕ} [NeZero N] [Fact (2 < N)] {ζ : ℂ} {J : Type} [Fintype J]
+    {B : Fermat.CurveH1 N ζ} (ι : (Fin B.n → ℂ) →ₗ[ℂ] J → ℂ) (π : Matrix (Fin B.n) J k)
+    (left : ∀ (v : Fin B.n → ℂ), (π.map ⇑(algebraMap k ℂ)).mulVec (ι v) = v) (T X Y : Matrix J J k)
+    (pr : ∀ (w : J → ℂ), (T.map ⇑(algebraMap k ℂ)).mulVec w = ι ((π.map ⇑(algebraMap k ℂ)).mulVec w))
+    (hx :
+      ∀ (w : J → ℂ),
+        (π.map ⇑(algebraMap k ℂ)).mulVec ((X.map ⇑(algebraMap k ℂ)).mulVec w) =
+          B.D.X ((π.map ⇑(algebraMap k ℂ)).mulVec w))
+    (hy :
+      ∀ (w : J → ℂ),
+        (π.map ⇑(algebraMap k ℂ)).mulVec ((Y.map ⇑(algebraMap k ℂ)).mulVec w) =
+          B.D.Y ((π.map ⇑(algebraMap k ℂ)).mulVec w)) :
+    Article.Block J B
+structure GammaPeriods.Fermat.CurveH1 (N : ℕ) [NeZero N] [Fact (2 < N)] (ζ : ℂ) : Type
+number of parameters: 4
+fields:
+  GammaPeriods.Fermat.CurveH1.n : ℕ
+  GammaPeriods.Fermat.CurveH1.D : Fermat.HodgeMap N ζ (Fin self.n → ℂ)
+  GammaPeriods.Fermat.CurveH1.pairing : ∀ (z : Fermat.Chain N),
+      (Fermat.boundary N) z = 0 →
+        Fermat.Admissible z → ∃ r, ∀ (f : ↥self.D.W), ∑ i, ↑(r i) * self.D.into f i = (Fermat.integrate ↑f) z
+constructor:
+  GammaPeriods.Fermat.CurveH1.mk {N : ℕ} [NeZero N] [Fact (2 < N)] {ζ : ℂ} (n : ℕ) (D : Fermat.HodgeMap N ζ (Fin n → ℂ))
+    (pairing :
+      ∀ (z : Fermat.Chain N),
+        (Fermat.boundary N) z = 0 →
+          Fermat.Admissible z → ∃ r, ∀ (f : ↥D.W), ∑ i, ↑(r i) * D.into f i = (Fermat.integrate ↑f) z) :
+    Fermat.CurveH1 N ζ
+structure GammaPeriods.Fermat.HodgeMap (N : ℕ) [Fact (2 < N)] (ζ : ℂ) (V : Type) [AddCommGroup V] [Module ℂ V] : Type
+number of parameters: 6
+fields:
+  GammaPeriods.Fermat.HodgeMap.root : IsPrimitiveRoot ζ N
+  GammaPeriods.Fermat.HodgeMap.X : Module.End ℂ V
+  GammaPeriods.Fermat.HodgeMap.Y : Module.End ℂ V
+  GammaPeriods.Fermat.HodgeMap.c : V → V
+  GammaPeriods.Fermat.HodgeMap.conjugate : ∀ (x : V), x ≠ 0 → self.c x ≠ 0
+  GammaPeriods.Fermat.HodgeMap.anti : ∀ (z : ℂ) (x : V), self.c (z • x) = (starRingEnd ℂ) z • self.c x
+  GammaPeriods.Fermat.HodgeMap.cx : ∀ (x : V), self.X (self.c x) = self.c (self.X x)
+  GammaPeriods.Fermat.HodgeMap.cy : ∀ (x : V), self.Y (self.c x) = self.c (self.Y x)
+  GammaPeriods.Fermat.HodgeMap.W : Submodule ℂ (Fermat.Ordinary N → ℂ)
+  GammaPeriods.Fermat.HodgeMap.into : ↥self.W →ₗ[ℂ] V
+  GammaPeriods.Fermat.HodgeMap.injective : Function.Injective ⇑self.into
+  GammaPeriods.Fermat.HodgeMap.charts : ∀ (f : Fermat.Ordinary N → ℂ), Fermat.Extends f → f ∈ self.W
+  GammaPeriods.Fermat.HodgeMap.naturalX : ∀ (f : ↥self.W) (h : Fermat.pullForm ⋯ ⋯ ↑f ∈ self.W),
+      self.X (self.into f) = self.into ⟨Fermat.pullForm ⋯ ⋯ ↑f, h⟩
+  GammaPeriods.Fermat.HodgeMap.naturalY : ∀ (f : ↥self.W) (h : Fermat.pullForm ⋯ ⋯ ↑f ∈ self.W),
+      self.Y (self.into f) = self.into ⟨Fermat.pullForm ⋯ ⋯ ↑f, h⟩
+  GammaPeriods.Fermat.HodgeMap.dim : Module.finrank ℂ V = 2 * ((N - 1) * (N - 2) / 2)
+constructor:
+  GammaPeriods.Fermat.HodgeMap.mk {N : ℕ} [Fact (2 < N)] {ζ : ℂ} {V : Type} [AddCommGroup V] [Module ℂ V]
+    (root : IsPrimitiveRoot ζ N) (X Y : Module.End ℂ V) (c : V → V) (conjugate : ∀ (x : V), x ≠ 0 → c x ≠ 0)
+    (anti : ∀ (z : ℂ) (x : V), c (z • x) = (starRingEnd ℂ) z • c x) (cx : ∀ (x : V), X (c x) = c (X x))
+    (cy : ∀ (x : V), Y (c x) = c (Y x)) (W : Submodule ℂ (Fermat.Ordinary N → ℂ)) (into : ↥W →ₗ[ℂ] V)
+    (injective : Function.Injective ⇑into) (charts : ∀ (f : Fermat.Ordinary N → ℂ), Fermat.Extends f → f ∈ W)
+    (naturalX : ∀ (f : ↥W) (h : Fermat.pullForm ⋯ ⋯ ↑f ∈ W), X (into f) = into ⟨Fermat.pullForm ⋯ ⋯ ↑f, h⟩)
+    (naturalY : ∀ (f : ↥W) (h : Fermat.pullForm ⋯ ⋯ ↑f ∈ W), Y (into f) = into ⟨Fermat.pullForm ⋯ ⋯ ↑f, h⟩)
+    (dim : Module.finrank ℂ V = 2 * ((N - 1) * (N - 2) / 2)) : Fermat.HodgeMap N ζ V
+structure GammaPeriods.Fermat.Extends {N : ℕ} (f : Fermat.Ordinary N → ℂ) : Prop
+number of parameters: 2
+fields:
+  GammaPeriods.Fermat.Extends.ordinary : ∀ (z : Fermat.Ordinary N),
+      ∃ Y g,
+        AnalyticAt ℂ Y (↑z).1 ∧
+          Y (↑z).1 = (↑z).2 ∧
+            AnalyticAt ℂ g (↑z).1 ∧
+              ∀ᶠ (t : ℂ) in nhds (↑z).1, ∃ (h : t ^ N + Y t ^ N = 1 ∧ Y t ≠ 0), g t = f ⟨(t, Y t), h⟩
+  GammaPeriods.Fermat.Extends.branch : ∀ (x : ℂ),
+      x ^ N = 1 →
+        ∃ X g,
+          AnalyticAt ℂ X 0 ∧
+            X 0 = x ∧
+              AnalyticAt ℂ g 0 ∧
+                ∀ᶠ (t : ℂ) in nhds 0, ∃ (h : X t ^ N + t ^ N = 1), ∀ (ht : t ≠ 0), g t = deriv X t * f ⟨(X t, t), ⋯⟩
+  GammaPeriods.Fermat.Extends.infinity : ∀ (u : ℂ),
+      1 + u ^ N = 0 →
+        ∃ U g,
+          AnalyticAt ℂ U 0 ∧
+            U 0 = u ∧
+              AnalyticAt ℂ g 0 ∧
+                ∀ᶠ (t : ℂ) in nhds 0,
+                  1 + U t ^ N = t ^ N ∧
+                    (t ≠ 0 →
+                      ∃ (h : t⁻¹ ^ N + (U t / t) ^ N = 1 ∧ U t / t ≠ 0),
+                        g t = deriv (fun w => w⁻¹) t * f ⟨(t⁻¹, U t / t), h⟩)
+constructor:
+  GammaPeriods.Fermat.Extends.mk {N : ℕ} {f : Fermat.Ordinary N → ℂ}
+    (ordinary :
+      ∀ (z : Fermat.Ordinary N),
+        ∃ Y g,
+          AnalyticAt ℂ Y (↑z).1 ∧
+            Y (↑z).1 = (↑z).2 ∧
+              AnalyticAt ℂ g (↑z).1 ∧
+                ∀ᶠ (t : ℂ) in nhds (↑z).1, ∃ (h : t ^ N + Y t ^ N = 1 ∧ Y t ≠ 0), g t = f ⟨(t, Y t), h⟩)
+    (branch :
+      ∀ (x : ℂ),
+        x ^ N = 1 →
+          ∃ X g,
+            AnalyticAt ℂ X 0 ∧
+              X 0 = x ∧
+                AnalyticAt ℂ g 0 ∧
+                  ∀ᶠ (t : ℂ) in nhds 0, ∃ (h : X t ^ N + t ^ N = 1), ∀ (ht : t ≠ 0), g t = deriv X t * f ⟨(X t, t), ⋯⟩)
+    (infinity :
+      ∀ (u : ℂ),
+        1 + u ^ N = 0 →
+          ∃ U g,
+            AnalyticAt ℂ U 0 ∧
+              U 0 = u ∧
+                AnalyticAt ℂ g 0 ∧
+                  ∀ᶠ (t : ℂ) in nhds 0,
+                    1 + U t ^ N = t ^ N ∧
+                      (t ≠ 0 →
+                        ∃ (h : t⁻¹ ^ N + (U t / t) ^ N = 1 ∧ U t / t ≠ 0),
+                          g t = deriv (fun w => w⁻¹) t * f ⟨(t⁻¹, U t / t), h⟩)) :
+    Fermat.Extends f
+structure GammaPeriods.Article.Filtration {N : ℕ} [NeZero N] [Fact (2 < N)] {S : Article.System}
+  {j : k →+* Transport.Two.C} (P : Article.Betti S N) (D : Transport.Two.Filtered S.ρ j) : Type
+number of parameters: 7
+fields:
+  GammaPeriods.Article.Filtration.t : S.J → k
+  GammaPeriods.Article.Filtration.x : S.J → k
+  GammaPeriods.Article.Filtration.y : S.J → k
+  GammaPeriods.Article.Filtration.hodge : ∀ (i : S.J),
+      self.t i ≠ 0 →
+        ∃ v,
+          v ≠ 0 ∧
+            P.B.D.X v = (algebraMap k ℂ) (self.x i) • v ∧
+              P.B.D.Y v = (algebraMap k ℂ) (self.y i) • v ∧ (D.r i = 0 ∨ D.r i = 1) ∧ (D.r i = 1 ↔ v ∈ P.B.D.into.range)
+  GammaPeriods.Article.Filtration.projection : P.R.T.map ⇑Monodromy.embedding * ↑D.B =
+      ↑D.B * (Matrix.diagonal self.t).map ⇑j
+  GammaPeriods.Article.Filtration.first : P.R.X.map ⇑Monodromy.embedding * ↑D.B = ↑D.B * (Matrix.diagonal self.x).map ⇑j
+  GammaPeriods.Article.Filtration.second : P.R.Y.map ⇑Monodromy.embedding * ↑D.B =
+      ↑D.B * (Matrix.diagonal self.y).map ⇑j
+  GammaPeriods.Article.Filtration.e : S.J
+  GammaPeriods.Article.Filtration.degree : D.r self.e = 1
+  GammaPeriods.Article.Filtration.loop : (P.project none).map ⇑Monodromy.embedding * ↑D.B =
+      ↑D.B * (Matrix.diagonal (Pi.single self.e 1)).map ⇑j
+constructor:
+  GammaPeriods.Article.Filtration.mk {N : ℕ} [NeZero N] [Fact (2 < N)] {S : Article.System} {j : k →+* Transport.Two.C}
+    {P : Article.Betti S N} {D : Transport.Two.Filtered S.ρ j} (t x y : S.J → k)
+    (hodge :
+      ∀ (i : S.J),
+        t i ≠ 0 →
+          ∃ v,
+            v ≠ 0 ∧
+              P.B.D.X v = (algebraMap k ℂ) (x i) • v ∧
+                P.B.D.Y v = (algebraMap k ℂ) (y i) • v ∧ (D.r i = 0 ∨ D.r i = 1) ∧ (D.r i = 1 ↔ v ∈ P.B.D.into.range))
+    (projection : P.R.T.map ⇑Monodromy.embedding * ↑D.B = ↑D.B * (Matrix.diagonal t).map ⇑j)
+    (first : P.R.X.map ⇑Monodromy.embedding * ↑D.B = ↑D.B * (Matrix.diagonal x).map ⇑j)
+    (second : P.R.Y.map ⇑Monodromy.embedding * ↑D.B = ↑D.B * (Matrix.diagonal y).map ⇑j) (e : S.J) (degree : D.r e = 1)
+    (loop : (P.project none).map ⇑Monodromy.embedding * ↑D.B = ↑D.B * (Matrix.diagonal (Pi.single e 1)).map ⇑j) :
+    Article.Filtration P D
+structure GammaPeriods.Transport.Two.Filtered {J : Type} [Fintype J] [DecidableEq J] {L : IntermediateField ℚ k}
+  (ρ : ↥L.fixingSubgroup →* Matrix J J Transport.Two.Q) (j : k →+* Transport.Two.C) : Type
+number of parameters: 6
+fields:
+  GammaPeriods.Transport.Two.Filtered.B : (Matrix J J Transport.Two.C)ˣ
+  GammaPeriods.Transport.Two.Filtered.r : J → ℤ
+  GammaPeriods.Transport.Two.Filtered.F : ℤ → Submodule Transport.Two.C (J → Transport.Two.C)
+  GammaPeriods.Transport.Two.Filtered.adapted : ∀ (i : J) (n : ℤ), Pi.single i 1 ∈ self.F n ↔ n ≤ self.r i
+  GammaPeriods.Transport.Two.Filtered.effective : self.F 0 = ⊤
+  GammaPeriods.Transport.Two.Filtered.comparison : ∀ (g : ↥(Transport.Two.decomposition L j)),
+      (Monodromy.padic ρ) ((Transport.Two.global L j) g) * (↑self.B).map ⇑(Transport.Two.action ↑↑g) =
+        ↑self.B * Matrix.diagonal fun i => ↑(Transport.Two.character ↑↑g) ^ self.r i
+constructor:
+  GammaPeriods.Transport.Two.Filtered.mk {J : Type} [Fintype J] [DecidableEq J] {L : IntermediateField ℚ k}
+    {ρ : ↥L.fixingSubgroup →* Matrix J J Transport.Two.Q} {j : k →+* Transport.Two.C}
+    (B : (Matrix J J Transport.Two.C)ˣ) (r : J → ℤ) (F : ℤ → Submodule Transport.Two.C (J → Transport.Two.C))
+    (adapted : ∀ (i : J) (n : ℤ), Pi.single i 1 ∈ F n ↔ n ≤ r i) (effective : F 0 = ⊤)
+    (comparison :
+      ∀ (g : ↥(Transport.Two.decomposition L j)),
+        (Monodromy.padic ρ) ((Transport.Two.global L j) g) * (↑B).map ⇑(Transport.Two.action ↑↑g) =
+          ↑B * Matrix.diagonal fun i => ↑(Transport.Two.character ↑↑g) ^ r i) :
+    Transport.Two.Filtered ρ j
+def GammaPeriods.Transport.Two.TateSen : Prop :=
+∀ (n m : ℕ),
+  n ≠ m →
+    ∀ (a : Transport.Two.C),
+      (∀ (g : ↥Transport.Two.localGroup),
+          ↑g a * ↑(Transport.Two.character ↑g) ^ n = a * ↑(Transport.Two.character ↑g) ^ m) →
+        a = 0
+def GammaPeriods.Transport.Two.character : Transport.Two.Aut →* Transport.Two.Cˣ :=
+(invMonoidHom.comp (Units.map ↑Transport.Two.embed)).comp
+  ((cyclotomicCharacter Transport.Two.C 2).comp Transport.Two.action)
+structure GammaPeriods.Transport.Two.CMFamily (J I : Type) [Fintype J] (ζ : k) : Type
+number of parameters: 4
+fields:
+  GammaPeriods.Transport.Two.CMFamily.T : I → Matrix J J k
+  GammaPeriods.Transport.Two.CMFamily.Z : I → Matrix J J k
+  GammaPeriods.Transport.Two.CMFamily.v : I → J → k
+  GammaPeriods.Transport.Two.CMFamily.fixed : ∀ (i : I), (self.T i).mulVec (self.v i) = self.v i
+  GammaPeriods.Transport.Two.CMFamily.eigen : ∀ (i : I), (self.Z i).mulVec (self.v i) = ζ • self.v i
+  GammaPeriods.Transport.Two.CMFamily.nonzero : ∀ (i : I), self.v i ≠ 0
+constructor:
+  GammaPeriods.Transport.Two.CMFamily.mk {J I : Type} [Fintype J] {ζ : k} (T Z : I → Matrix J J k) (v : I → J → k)
+    (fixed : ∀ (i : I), (T i).mulVec (v i) = v i) (eigen : ∀ (i : I), (Z i).mulVec (v i) = ζ • v i)
+    (nonzero : ∀ (i : I), v i ≠ 0) : Transport.Two.CMFamily J I ζ
+structure GammaPeriods.Transport.Two.DeRhamActions {J I : Type} [Fintype J] [DecidableEq J] {L : IntermediateField ℚ k}
+  {ρ : ↥L.fixingSubgroup →* Matrix J J Transport.Two.Q} {j : k →+* Transport.Two.C} {N : ℕ} {ζ : k}
+  (D : Transport.Two.Filtered ρ j) (V : Transport.Two.CMFamily J I ζ) (p : Weights.U N → I → ℤ) : Type
+number of parameters: 12
+fields:
+  GammaPeriods.Transport.Two.DeRhamActions.T : I → Matrix J J k
+  GammaPeriods.Transport.Two.DeRhamActions.Z : I → Matrix J J k
+  GammaPeriods.Transport.Two.DeRhamActions.proj : ∀ (a : I),
+      (V.T a).map ⇑Monodromy.embedding * ↑D.B = ↑D.B * (self.T a).map ⇑j
+  GammaPeriods.Transport.Two.DeRhamActions.act : ∀ (a : I),
+      (V.Z a).map ⇑Monodromy.embedding * ↑D.B = ↑D.B * (self.Z a).map ⇑j
+  GammaPeriods.Transport.Two.DeRhamActions.hodge : ∀ (a : I) (h : Weights.U N) (w : J → k),
+      (self.T a).mulVec w = w → (self.Z a).mulVec w = ζ ^ (↑h).val • w → ∀ (l : J), w l ≠ 0 → D.r l = p h a
+constructor:
+  GammaPeriods.Transport.Two.DeRhamActions.mk {J I : Type} [Fintype J] [DecidableEq J] {L : IntermediateField ℚ k}
+    {ρ : ↥L.fixingSubgroup →* Matrix J J Transport.Two.Q} {j : k →+* Transport.Two.C} {N : ℕ} {ζ : k}
+    {D : Transport.Two.Filtered ρ j} {V : Transport.Two.CMFamily J I ζ} {p : Weights.U N → I → ℤ}
+    (T Z : I → Matrix J J k) (proj : ∀ (a : I), (V.T a).map ⇑Monodromy.embedding * ↑D.B = ↑D.B * (T a).map ⇑j)
+    (act : ∀ (a : I), (V.Z a).map ⇑Monodromy.embedding * ↑D.B = ↑D.B * (Z a).map ⇑j)
+    (hodge :
+      ∀ (a : I) (h : Weights.U N) (w : J → k),
+        (T a).mulVec w = w → (Z a).mulVec w = ζ ^ (↑h).val • w → ∀ (l : J), w l ≠ 0 → D.r l = p h a) :
+    Transport.Two.DeRhamActions D V p
+structure GammaPeriods.Cyclotomic.Tensors (N : ℕ) : Type 1
+number of parameters: 1
+fields:
+  GammaPeriods.Cyclotomic.Tensors.Obj : Type
+  GammaPeriods.Cyclotomic.Tensors.P : self.Obj → ℂ
+  GammaPeriods.Cyclotomic.Tensors.nz : ∀ (u : self.Obj), self.P u ≠ 0
+  GammaPeriods.Cyclotomic.Tensors.p : self.Obj → Weights.U N → ℤ
+  GammaPeriods.Cyclotomic.Tensors.q : self.Obj → Weights.U N → ℤ
+  GammaPeriods.Cyclotomic.Tensors.conjugate : ∀ (u : self.Obj) (h : Weights.U N), self.q u h = self.p u (-h)
+  GammaPeriods.Cyclotomic.Tensors.unit : self.Obj
+  GammaPeriods.Cyclotomic.Tensors.unit_P : self.P self.unit = 1
+  GammaPeriods.Cyclotomic.Tensors.unit_p : self.p self.unit = 0
+  GammaPeriods.Cyclotomic.Tensors.mul : self.Obj → self.Obj → self.Obj
+  GammaPeriods.Cyclotomic.Tensors.tensor : ∀ (u v : self.Obj), self.P (self.mul u v) = self.P u * self.P v
+  GammaPeriods.Cyclotomic.Tensors.tensor_p : ∀ (u v : self.Obj), self.p (self.mul u v) = self.p u + self.p v
+  GammaPeriods.Cyclotomic.Tensors.dual : self.Obj → self.Obj
+  GammaPeriods.Cyclotomic.Tensors.dual_P : ∀ (u : self.Obj), self.P (self.dual u) = (self.P u)⁻¹
+  GammaPeriods.Cyclotomic.Tensors.dual_p : ∀ (u : self.Obj), self.p (self.dual u) = -self.p u
+  GammaPeriods.Cyclotomic.Tensors.tate : self.Obj
+  GammaPeriods.Cyclotomic.Tensors.tau : self.P self.tate = 2 * ↑Real.pi * Complex.I
+  GammaPeriods.Cyclotomic.Tensors.twist : self.p self.tate = 1
+constructor:
+  GammaPeriods.Cyclotomic.Tensors.mk {N : ℕ} (Obj : Type) (P : Obj → ℂ) (nz : ∀ (u : Obj), P u ≠ 0)
+    (p q : Obj → Weights.U N → ℤ) (conjugate : ∀ (u : Obj) (h : Weights.U N), q u h = p u (-h)) (unit : Obj)
+    (unit_P : P unit = 1) (unit_p : p unit = 0) (mul : Obj → Obj → Obj)
+    (tensor : ∀ (u v : Obj), P (mul u v) = P u * P v) (tensor_p : ∀ (u v : Obj), p (mul u v) = p u + p v)
+    (dual : Obj → Obj) (dual_P : ∀ (u : Obj), P (dual u) = (P u)⁻¹) (dual_p : ∀ (u : Obj), p (dual u) = -p u)
+    (tate : Obj) (tau : P tate = 2 * ↑Real.pi * Complex.I) (twist : p tate = 1) : Cyclotomic.Tensors N
+structure GammaPeriods.Cyclotomic.Ambient : Type
+number of parameters: 0
+fields:
+  GammaPeriods.Cyclotomic.Ambient.n : ℕ
+  GammaPeriods.Cyclotomic.Ambient.M : Matrix (Fin self.n) (Fin self.n) ℂ
+  GammaPeriods.Cyclotomic.Ambient.hodge : (Fin self.n → ℚ) → Prop
+  GammaPeriods.Cyclotomic.Ambient.absolute : (Fin self.n → ℚ) → Prop
+constructor:
+  GammaPeriods.Cyclotomic.Ambient.mk (n : ℕ) (M : Matrix (Fin n) (Fin n) ℂ) (hodge absolute : (Fin n → ℚ) → Prop) :
+    Cyclotomic.Ambient
+structure GammaPeriods.Cyclotomic.EigenTensor {N : ℕ} [NeZero N] (T : Cyclotomic.Tensors N) (S : Set Cyclotomic.Ambient)
+  (u : T.Obj) : Type
+number of parameters: 5
+fields:
+  GammaPeriods.Cyclotomic.EigenTensor.A : Cyclotomic.Ambient
+  GammaPeriods.Cyclotomic.EigenTensor.member : self.A ∈ S
+  GammaPeriods.Cyclotomic.EigenTensor.v : Fin self.A.n → ℚ
+  GammaPeriods.Cyclotomic.EigenTensor.b : Weights.U N → Fin self.A.n → ℂ
+  GammaPeriods.Cyclotomic.EigenTensor.d : Weights.U N → Fin self.A.n → k
+  GammaPeriods.Cyclotomic.EigenTensor.independent : LinearIndependent k self.d
+  GammaPeriods.Cyclotomic.EigenTensor.period : Weights.U N → ℂ
+  GammaPeriods.Cyclotomic.EigenTensor.identity : self.period 1 = T.P u
+  GammaPeriods.Cyclotomic.EigenTensor.nz : ∀ (i : Weights.U N), self.period i ≠ 0
+  GammaPeriods.Cyclotomic.EigenTensor.split : (fun i => ↑(self.v i)) = ∑ h, self.b h
+  GammaPeriods.Cyclotomic.EigenTensor.compare : ∀ (h : Weights.U N),
+      self.period h • self.A.M.mulVec (self.b h) = fun i => (algebraMap k ℂ) (self.d h i)
+  GammaPeriods.Cyclotomic.EigenTensor.bigrading : ℤ → ℤ → Submodule ℂ (Fin self.A.n → ℂ)
+  GammaPeriods.Cyclotomic.EigenTensor.type : ∀ (h : Weights.U N), self.b h ∈ self.bigrading (T.p u h) (T.q u h)
+  GammaPeriods.Cyclotomic.EigenTensor.hodge : ∀ (x : Fin self.A.n → ℚ),
+      (fun i => ↑(x i)) ∈ self.bigrading 0 0 → self.A.hodge x
+constructor:
+  GammaPeriods.Cyclotomic.EigenTensor.mk {N : ℕ} [NeZero N] {T : Cyclotomic.Tensors N} {S : Set Cyclotomic.Ambient}
+    {u : T.Obj} (A : Cyclotomic.Ambient) (member : A ∈ S) (v : Fin A.n → ℚ) (b : Weights.U N → Fin A.n → ℂ)
+    (d : Weights.U N → Fin A.n → k) (independent : LinearIndependent k d) (period : Weights.U N → ℂ)
+    (identity : period 1 = T.P u) (nz : ∀ (i : Weights.U N), period i ≠ 0) (split : (fun i => ↑(v i)) = ∑ h, b h)
+    (compare : ∀ (h : Weights.U N), period h • A.M.mulVec (b h) = fun i => (algebraMap k ℂ) (d h i))
+    (bigrading : ℤ → ℤ → Submodule ℂ (Fin A.n → ℂ)) (type : ∀ (h : Weights.U N), b h ∈ bigrading (T.p u h) (T.q u h))
+    (hodge : ∀ (x : Fin A.n → ℚ), (fun i => ↑(x i)) ∈ bigrading 0 0 → A.hodge x) : Cyclotomic.EigenTensor T S u
+structure GammaPeriods.Cyclotomic.Deligne (S : Set Cyclotomic.Ambient) : Prop
+number of parameters: 1
+fields:
+  GammaPeriods.Cyclotomic.Deligne.hodge : ∀ A ∈ S, ∀ (v : Fin A.n → ℚ), A.hodge v → A.absolute v
+  GammaPeriods.Cyclotomic.Deligne.descent : ∀ A ∈ S,
+      ∀ (v : Fin A.n → ℚ), A.absolute v → ∀ (i : Fin A.n), ∃ a, (algebraMap k ℂ) a = A.dR v i
+constructor:
+  GammaPeriods.Cyclotomic.Deligne.mk {S : Set Cyclotomic.Ambient}
+    (hodge : ∀ A ∈ S, ∀ (v : Fin A.n → ℚ), A.hodge v → A.absolute v)
+    (descent : ∀ A ∈ S, ∀ (v : Fin A.n → ℚ), A.absolute v → ∀ (i : Fin A.n), ∃ a, (algebraMap k ℂ) a = A.dR v i) :
+    Cyclotomic.Deligne S
+def GammaPeriods.Cyclotomic.HMS : Set Cyclotomic.Effective → Prop :=
+fun E => ∀ A ∈ E, ∀ (i j : Fin A.n), A.M i j ∈ KZ.periods
+structure GammaPeriods.Cyclotomic.Effective : Type
+number of parameters: 0
+fields:
+  GammaPeriods.Cyclotomic.Effective.n : ℕ
+  GammaPeriods.Cyclotomic.Effective.M : Matrix (Fin self.n) (Fin self.n) ℂ
+constructor:
+  GammaPeriods.Cyclotomic.Effective.mk (n : ℕ) (M : Matrix (Fin n) (Fin n) ℂ) : Cyclotomic.Effective
+def GammaPeriods.Cyclotomic.CMTypes : {N : ℕ} → Cyclotomic.Tensors N → Set Cyclotomic.Effective → Prop :=
+fun {N} T E =>
+  ∀ (Φ : Set (Weights.U N)),
+    (∀ (h : Weights.U N), h ∈ Φ ↔ -h ∉ Φ) → ∃ B, ∀ (h : Weights.U N), (h ∈ Φ → T.p B.u h = 1) ∧ (h ∉ Φ → T.p B.u h = 0)
+structure GammaPeriods.Cyclotomic.CMFactor {N : ℕ} (T : Cyclotomic.Tensors N) (E : Set Cyclotomic.Effective) : Type
+number of parameters: 3
+fields:
+  GammaPeriods.Cyclotomic.CMFactor.A : Cyclotomic.Effective
+  GammaPeriods.Cyclotomic.CMFactor.member : self.A ∈ E
+  GammaPeriods.Cyclotomic.CMFactor.u : T.Obj
+  GammaPeriods.Cyclotomic.CMFactor.b : Fin self.A.n → k
+  GammaPeriods.Cyclotomic.CMFactor.d : Fin self.A.n → k
+  GammaPeriods.Cyclotomic.CMFactor.nonzero : self.b ≠ 0
+  GammaPeriods.Cyclotomic.CMFactor.compare : (self.A.M.mulVec fun i => (algebraMap k ℂ) (self.d i)) =
+      T.P self.u • fun i => (algebraMap k ℂ) (self.b i)
+constructor:
+  GammaPeriods.Cyclotomic.CMFactor.mk {N : ℕ} {T : Cyclotomic.Tensors N} {E : Set Cyclotomic.Effective}
+    (A : Cyclotomic.Effective) (member : A ∈ E) (u : T.Obj) (b d : Fin A.n → k) (nonzero : b ≠ 0)
+    (compare : (A.M.mulVec fun i => (algebraMap k ℂ) (d i)) = T.P u • fun i => (algebraMap k ℂ) (b i)) :
+    Cyclotomic.CMFactor T E
+structure GammaPeriods.Cyclotomic.AbelJacobi {N : ℕ} [NeZero N] [Fact (2 < N)] (T : Cyclotomic.Tensors N) : Type
+number of parameters: 4
+fields:
+  GammaPeriods.Cyclotomic.AbelJacobi.root : ℂ
+  GammaPeriods.Cyclotomic.AbelJacobi.curve : Fermat.CurveH1 N self.root
+  GammaPeriods.Cyclotomic.AbelJacobi.genus : Module.finrank ℂ ↥self.curve.D.W = (N - 1) * (N - 2) / 2
+  GammaPeriods.Cyclotomic.AbelJacobi.summand : ∀ (c : Cyclotomic.Coeff),
+      (∀ (h : Weights.U N),
+          IsIdempotentElem (Cyclotomic.operator self.curve c h) ∧
+            Module.finrank ℂ ↥(LinearMap.range (Cyclotomic.operator self.curve c h)) = 1) →
+        ∀ (i : Fermat.Hol N),
+          (Cyclotomic.operator self.curve c 1) (self.curve.D.form i) = self.curve.D.form i →
+            ∃ u b,
+              (self.curve.D.form i = T.P u • fun a => (algebraMap k ℂ) (b a)) ∧
+                ∀ (h : Weights.U N),
+                  (T.p u h = 0 ∨ T.p u h = 1) ∧
+                    (T.p u h = 1 ↔ LinearMap.range (Cyclotomic.operator self.curve c h) ≤ self.curve.D.into.range)
+constructor:
+  GammaPeriods.Cyclotomic.AbelJacobi.mk {N : ℕ} [NeZero N] [Fact (2 < N)] {T : Cyclotomic.Tensors N} (root : ℂ)
+    (curve : Fermat.CurveH1 N root) (genus : Module.finrank ℂ ↥curve.D.W = (N - 1) * (N - 2) / 2)
+    (summand :
+      ∀ (c : Cyclotomic.Coeff),
+        (∀ (h : Weights.U N),
+            IsIdempotentElem (Cyclotomic.operator curve c h) ∧
+              Module.finrank ℂ ↥(LinearMap.range (Cyclotomic.operator curve c h)) = 1) →
+          ∀ (i : Fermat.Hol N),
+            (Cyclotomic.operator curve c 1) (curve.D.form i) = curve.D.form i →
+              ∃ u b,
+                (curve.D.form i = T.P u • fun a => (algebraMap k ℂ) (b a)) ∧
+                  ∀ (h : Weights.U N),
+                    (T.p u h = 0 ∨ T.p u h = 1) ∧
+                      (T.p u h = 1 ↔ LinearMap.range (Cyclotomic.operator curve c h) ≤ curve.D.into.range)) :
+    Cyclotomic.AbelJacobi T
+structure GammaPeriods.Frobenius.Spread {J Γ : Type} [Group Γ] [Fintype J] [DecidableEq J] (ρ : Γ →* Matrix J J ℂ) :
+  Type 1
+number of parameters: 6
+fields:
+  GammaPeriods.Frobenius.Spread.γ : Γ
+  GammaPeriods.Frobenius.Spread.q : ℕ
+  GammaPeriods.Frobenius.Spread.large : 1 < self.q
+  GammaPeriods.Frobenius.Spread.I : Type
+  GammaPeriods.Frobenius.Spread.fin : Fintype self.I
+  GammaPeriods.Frobenius.Spread.n : self.I → ℕ
+  GammaPeriods.Frobenius.Spread.π : (i : self.I) → Γ →* Matrix (Fin (self.n i)) (Fin (self.n i)) ℂ
+  GammaPeriods.Frobenius.Spread.split : (J → ℂ) ≃ₗ[ℂ] (i : self.I) → Fin (self.n i) → ℂ
+  GammaPeriods.Frobenius.Spread.comm : ∀ (g : Γ) (v : J → ℂ) (i : self.I),
+      self.split ((ρ g).mulVec v) i = ((self.π i) g).mulVec (self.split v i)
+  GammaPeriods.Frobenius.Spread.a : self.I → ℕ
+  GammaPeriods.Frobenius.Spread.F : (i : self.I) → ℕ → Submodule ℂ (Fin (self.n i) → ℂ)
+  GammaPeriods.Frobenius.Spread.start : ∀ (i : self.I), self.F i 0 = ⊤
+  GammaPeriods.Frobenius.Spread.page : (i : self.I) →
+      (p : ℕ) → p < self.a i → Frobenius.Page ((self.π i) self.γ) (self.F i p) (self.F i (p + 1))
+  GammaPeriods.Frobenius.Spread.strata : (i : self.I) →
+      (p : ℕ) → (hp : p < self.a i) → Frobenius.Strata (self.page i p hp)
+  GammaPeriods.Frobenius.Spread.last : (i : self.I) → Frobenius.Components (self.π i) ⊤ (self.F i (self.a i))
+constructor:
+  GammaPeriods.Frobenius.Spread.mk {J Γ : Type} [Group Γ] [Fintype J] [DecidableEq J] {ρ : Γ →* Matrix J J ℂ} (γ : Γ)
+    (q : ℕ) (large : 1 < q) (I : Type) [fin : Fintype I] (n : I → ℕ)
+    (π : (i : I) → Γ →* Matrix (Fin (n i)) (Fin (n i)) ℂ) (split : (J → ℂ) ≃ₗ[ℂ] (i : I) → Fin (n i) → ℂ)
+    (comm : ∀ (g : Γ) (v : J → ℂ) (i : I), split ((ρ g).mulVec v) i = ((π i) g).mulVec (split v i)) (a : I → ℕ)
+    (F : (i : I) → ℕ → Submodule ℂ (Fin (n i) → ℂ)) (start : ∀ (i : I), F i 0 = ⊤)
+    (page : (i : I) → (p : ℕ) → p < a i → Frobenius.Page ((π i) γ) (F i p) (F i (p + 1)))
+    (strata : (i : I) → (p : ℕ) → (hp : p < a i) → Frobenius.Strata (page i p hp))
+    (last : (i : I) → Frobenius.Components (π i) ⊤ (F i (a i))) : Frobenius.Spread ρ
+structure GammaPeriods.Frobenius.Page {J : Type} [Fintype J] (A : Matrix J J ℂ) (P Q : Submodule ℂ (J → ℂ)) : Type 1
+number of parameters: 5
+fields:
+  GammaPeriods.Frobenius.Page.V : Type
+  GammaPeriods.Frobenius.Page.add : AddCommGroup self.V
+  GammaPeriods.Frobenius.Page.mod : Module ℂ self.V
+  GammaPeriods.Frobenius.Page.finite : FiniteDimensional ℂ self.V
+  GammaPeriods.Frobenius.Page.T : Module.End ℂ self.V
+  GammaPeriods.Frobenius.Page.Z : Submodule ℂ self.V
+  GammaPeriods.Frobenius.Page.invariant : ∀ z ∈ self.Z, self.T z ∈ self.Z
+  GammaPeriods.Frobenius.Page.proj : self.V →ₗ[ℂ] J → ℂ
+  GammaPeriods.Frobenius.Page.onto : ∀ v ∈ P, ∃ z ∈ self.Z, v - self.proj z ∈ Q
+  GammaPeriods.Frobenius.Page.stable : ∀ v ∈ Q, A.mulVec v ∈ Q
+  GammaPeriods.Frobenius.Page.equivariant : ∀ z ∈ self.Z, A.mulVec (self.proj z) - self.proj (self.T z) ∈ Q
+constructor:
+  GammaPeriods.Frobenius.Page.mk {J : Type} [Fintype J] {A : Matrix J J ℂ} {P Q : Submodule ℂ (J → ℂ)} (V : Type)
+    [add : AddCommGroup V] [mod : Module ℂ V] [finite : FiniteDimensional ℂ V] (T : Module.End ℂ V) (Z : Submodule ℂ V)
+    (invariant : ∀ z ∈ Z, T z ∈ Z) (proj : V →ₗ[ℂ] J → ℂ) (onto : ∀ v ∈ P, ∃ z ∈ Z, v - proj z ∈ Q)
+    (stable : ∀ v ∈ Q, A.mulVec v ∈ Q) (equivariant : ∀ z ∈ Z, A.mulVec (proj z) - proj (T z) ∈ Q) :
+    Frobenius.Page A P Q
+structure GammaPeriods.Frobenius.Components {J Γ : Type} [Fintype J] [DecidableEq J] [Group Γ] (ρ : Γ →* Matrix J J ℂ)
+  (U : Subgroup Γ) (W : Submodule ℂ (J → ℂ)) : Type 1
+number of parameters: 8
+fields:
+  GammaPeriods.Frobenius.Components.I : Type
+  GammaPeriods.Frobenius.Components.fin : Fintype self.I
+  GammaPeriods.Frobenius.Components.perm : ↥U → Equiv.Perm self.I
+  GammaPeriods.Frobenius.Components.Z : Submodule ℂ (self.I → ℂ)
+  GammaPeriods.Frobenius.Components.project : (self.I → ℂ) →ₗ[ℂ] J → ℂ
+  GammaPeriods.Frobenius.Components.onto : ∀ v ∈ W, ∃ z ∈ self.Z, self.project z = v
+  GammaPeriods.Frobenius.Components.commute : ∀ (g : ↥U),
+      ∀ z ∈ self.Z, (ρ ↑g).mulVec (self.project z) = self.project (z ∘ ⇑(self.perm g))
+constructor:
+  GammaPeriods.Frobenius.Components.mk {J Γ : Type} [Fintype J] [DecidableEq J] [Group Γ] {ρ : Γ →* Matrix J J ℂ}
+    {U : Subgroup Γ} {W : Submodule ℂ (J → ℂ)} (I : Type) [fin : Fintype I] (perm : ↥U → Equiv.Perm I)
+    (Z : Submodule ℂ (I → ℂ)) (project : (I → ℂ) →ₗ[ℂ] J → ℂ) (onto : ∀ v ∈ W, ∃ z ∈ Z, project z = v)
+    (commute : ∀ (g : ↥U), ∀ z ∈ Z, (ρ ↑g).mulVec (project z) = project (z ∘ ⇑(perm g))) : Frobenius.Components ρ U W
+structure GammaPeriods.Frobenius.Strata {J : Type} [Fintype J] {A : Matrix J J ℂ} {P Q : Submodule ℂ (J → ℂ)}
+  (D : Frobenius.Page A P Q) : Type 1
+number of parameters: 6
+fields:
+  GammaPeriods.Frobenius.Strata.index : Type
+  GammaPeriods.Frobenius.Strata.fin : Fintype self.index
+  GammaPeriods.Frobenius.Strata.terms : self.index → Frobenius.Stratum
+  GammaPeriods.Frobenius.Strata.decompose : D.V ≃ₗ[ℂ] (i : self.index) → Fin (self.terms i).n → ℂ
+  GammaPeriods.Frobenius.Strata.intertwine : ∀ (z : D.V) (i : self.index),
+      self.decompose (D.T z) i = (self.terms i).T (self.decompose z i)
+constructor:
+  GammaPeriods.Frobenius.Strata.mk {J : Type} [Fintype J] {A : Matrix J J ℂ} {P Q : Submodule ℂ (J → ℂ)}
+    {D : Frobenius.Page A P Q} (index : Type) [fin : Fintype index] (terms : index → Frobenius.Stratum)
+    (decompose : D.V ≃ₗ[ℂ] (i : index) → Fin (terms i).n → ℂ)
+    (intertwine : ∀ (z : D.V) (i : index), decompose (D.T z) i = (terms i).T (decompose z i)) : Frobenius.Strata D
+def GammaPeriods.Frobenius.Stratum.weil : Frobenius.Stratum → ℕ → ℕ → Prop :=
+fun A q j => ∀ (v : Fin A.n → ℂ), v ≠ 0 → ∀ (c : ℂ), A.T v = c • v → ∃ w, j ≤ w ∧ ‖c‖ = √↑q ^ w
+def GammaPeriods.KZ.RealPeriod : ℝ → Prop :=
+fun x =>
+  ∃ I x_1 s p q,
+    KZ.Semi s ∧
+      (∀ t ∈ s, (MvPolynomial.aeval t) q ≠ 0) ∧
+        MeasureTheory.IntegrableOn (fun t => (MvPolynomial.aeval t) p / (MvPolynomial.aeval t) q) s
+            MeasureTheory.volume ∧
+          x = ∫ (t : I → ℝ) in s, (MvPolynomial.aeval t) p / (MvPolynomial.aeval t) q
+def GammaPeriods.KZ.Vol : ℝ → Prop :=
+fun x => ∃ I x_1 s, KZ.Semi s ∧ MeasureTheory.volume s ≠ ⊤ ∧ x = MeasureTheory.volume.real s
+def GammaPeriods.KZ.IsPeriod : ℂ → Prop :=
+fun z => KZ.RealPeriod z.re ∧ KZ.RealPeriod z.im
+def GammaPeriods.KZ.periods : Subalgebra k ℂ :=
+{ carrier := {z | KZ.IsPeriod z}, mul_mem' := @KZ.periods._proof_2, one_mem' := KZ.periods._proof_3,
+  add_mem' := @KZ.periods._proof_4, zero_mem' := KZ.periods._proof_5, algebraMap_mem' := KZ.periods._proof_6 }
+@[reducible] def GammaPeriods.Descent.Fr : {B L : Type} →
+  [inst : Field B] → [inst_1 : Field L] → [inst_2 : Algebra B L] → Subalgebra B L → IntermediateField B L :=
+fun {B L} [Field B] [Field L] [Algebra B L] P => IntermediateField.adjoin B ↑P
+def GammaPeriods.Tower.allGamma : (P : Subalgebra k ℂ) → IntermediateField ↥(Descent.Fr P) ℂ :=
+fun P => IntermediateField.adjoin ↥(Descent.Fr P) {z | ∃ q, (∀ (n : ℕ), q ≠ -↑n) ∧ z = G q}
+def GammaPeriods.Tower.complexLimit : Subgroup ((n : Level) → Tower.ComplexRoot n) :=
+{ carrier := {z | ∀ (n m : Level), ↑n ∣ ↑m → ↑↑(z n) = ↑↑(z m) ^ (↑m / ↑n)}, mul_mem' := @Tower.complexLimit._proof_1,
+  one_mem' := Tower.complexLimit._proof_2, inv_mem' := @Tower.complexLimit._proof_3 }
+def GammaPeriods.Weights.K : ℕ → IntermediateField k ℂ :=
+fun N => IntermediateField.adjoin k (insert ↑Real.pi {x | ∃ a, 0 < a ∧ a < N ∧ x = gamma N a})
+def GammaPeriods.Weights.D : (N : ℕ) → AddSubgroup (Weights.U N → ℤ) :=
+fun N =>
+  { carrier := {w | ∀ (h : Weights.U N), w h + w (-h) = w 1 + w (-1)}, add_mem' := ⋯, zero_mem' := ⋯, neg_mem' := ⋯ }
+@[reducible] def GammaPeriods.Weights.Dplus : (N : ℕ) → AddSubmonoid ↥(Weights.D N) :=
+fun N => Descent.cone (Weights.D N) (Weights.positive N)
+def GammaPeriods.Weights.A : ℕ → ℚ → (ℕ → ℚ) → ℂ :=
+fun N b m => ↑(Real.pi ^ ↑b) * ∏ a ∈ Finset.Ico 1 N, ↑(Real.Gamma (↑a / ↑N) ^ ↑(m a))
+def GammaPeriods.Weights.profile : {N : ℕ} → ℚ → (ℕ → ℚ) → Weights.U N → ℚ :=
+fun {N} b m h => b + ∑ a ∈ Finset.Ico 1 N, m a * Weights.column a h
+def GammaPeriods.Weights.column : {N : ℕ} → ℕ → Weights.U N → ℚ :=
+fun {N} a h => 1 - Int.fract (↑(↑h).val * ↑a / ↑N)
+def GammaPeriods.Weights.r : ℕ → ℕ :=
+fun N => 1 + Nat.card { χ // Weights.survives χ }
+def GammaPeriods.Weights.survives : {N : ℕ} → DirichletCharacter ℂ N → Prop :=
+fun {N} χ => χ.Odd ∧ ∀ (p : ℕ), Nat.Prime p → p ∣ N → ¬p ∣ χ.conductor → χ.primitiveCharacter ↑p ≠ 1
+def GammaPeriods.Weights.realizes : {N : ℕ} → Weights.Char N → Prop :=
+fun {N} c =>
+  ∀ (v : ↥(Weights.D N)),
+    ∃ p, Weights.A N p.1 p.2 = Descent.value c v ∧ ∀ (h : Weights.U N), (Weights.wt N) p h = ↑(↑v h)
+def GammaPeriods.Fermat.betaMonomial : (N : ℕ) → ℂ → (Weights.U N → ℚ) → [NeZero N] → Prop :=
+fun N x w [NeZero N] =>
+  ∃ a d,
+    x = (algebraMap k ℂ) ↑a * ∏ i, Fermat.scalar N i ^ d i ∧
+      ∀ (h : Weights.U N), w h = ↑(∑ i, d i * Fermat.weight N i h)
+structure GammaPeriods.Fermat.Action (N : ℕ) [NeZero N] : Type
+number of parameters: 2
+fields:
+  GammaPeriods.Fermat.Action.f : Descent.Torus (Weights.U N) → ↥(Fermat.R N) →ₐ[k] ℂ
+  GammaPeriods.Fermat.Action.move : ∀ (t : Descent.Torus (Weights.U N)) (j : Fermat.Idx N),
+      Specialization.At (self.f t) (Fermat.scalar N j) (Fermat.scalar N j * (Descent.monomial (Fermat.weight N j)) t)
+constructor:
+  GammaPeriods.Fermat.Action.mk {N : ℕ} [NeZero N] (f : Descent.Torus (Weights.U N) → ↥(Fermat.R N) →ₐ[k] ℂ)
+    (move :
+      ∀ (t : Descent.Torus (Weights.U N)) (j : Fermat.Idx N),
+        Specialization.At (f t) (Fermat.scalar N j) (Fermat.scalar N j * (Descent.monomial (Fermat.weight N j)) t)) :
+    Fermat.Action N
+def GammaPeriods.Specialization.At : {B L : Type} →
+  [inst : Field B] → [inst_1 : Field L] → [inst_2 : Algebra B L] → {A : Subalgebra B L} → (↥A →ₐ[B] L) → L → L → Prop :=
+fun {B L} [Field B] [Field L] [Algebra B L] {A} f x y => ∃ u v, f v ≠ 0 ∧ x * ↑v = ↑u ∧ y * f v = f u
+structure GammaPeriods.Descent.Chart {L H : Type} [Field L] [AddCommGroup H] {D : AddSubgroup H} (B : Type) [Field B]
+  [Algebra B L] (c : Multiplicative ↥D →* L) : Type
+number of parameters: 9
+fields:
+  GammaPeriods.Descent.Chart.A : Subalgebra B L
+  GammaPeriods.Descent.Chart.ft : Algebra.FiniteType B ↥self.A
+  GammaPeriods.Descent.Chart.move : ↥self.A →ₐ[B] Descent.Laurent L H
+  GammaPeriods.Descent.Chart.one : ∀ (x : ↥self.A), (Descent.atOne B) (self.move x) = ↑x
+  GammaPeriods.Descent.Chart.gen : ∀ (v : ↥D), ∃ a, self.move a = AddMonoidAlgebra.single (↑v) (Descent.value c v)
+constructor:
+  GammaPeriods.Descent.Chart.mk {L H : Type} [Field L] [AddCommGroup H] {D : AddSubgroup H} {B : Type} [Field B]
+    [Algebra B L] {c : Multiplicative ↥D →* L} (A : Subalgebra B L) (ft : Algebra.FiniteType B ↥A)
+    (move : ↥A →ₐ[B] Descent.Laurent L H) (one : ∀ (x : ↥A), (Descent.atOne B) (move x) = ↑x)
+    (gen : ∀ (v : ↥D), ∃ a, move a = AddMonoidAlgebra.single (↑v) (Descent.value c v)) : Descent.Chart B c
+def GammaPeriods.Preserves : {ι : Type} →
+  (B : Type) →
+    [inst : Field B] →
+      {R S : Type} →
+        [inst_1 : CommRing R] → [inst_2 : CommRing S] → [Algebra B R] → [Algebra B S] → (ι → R) → (ι → S) → Prop :=
+fun {ι} B [Field B] {R S} [CommRing R] [CommRing S] [Algebra B R] [Algebra B S] a b =>
+  ∀ (p : MvPolynomial ι B), (MvPolynomial.aeval a) p = 0 → (MvPolynomial.aeval b) p = 0
+@[reducible] def GammaPeriods.Descent.Pullback.L : Type → Type :=
+fun I => FractionRing (Descent.Pullback.R I)
+def GammaPeriods.Descent.Pullback.j : {I : Type} → Descent.Pullback.R I →ₐ[k] Descent.Pullback.L I :=
+fun {I} => IsScalarTower.toAlgHom k (Descent.Pullback.R I) (Descent.Pullback.L I)

@@ -1,0 +1,336 @@
+GammaPeriods.Article.results {C : Article.Catalogue}
+  (T : (n : ℕ) → [inst : NeZero n] → [inst_1 : Fact (2 < n)] → Article.CMFacts n) (A : Article.ArithmeticFacts C)
+  (R : Article.ComparisonFacts C) (o : C.O) :
+  First periods ∧
+    Nonempty (Gal(↥(Tower.allGamma periods)/↥Article.F) ≃ₜ* ↥Tower.complexLimit) ∧
+      (∀ (n : ℕ) [NeZero n] [inst : Fact (2 < n)],
+          ∃ c,
+            Main periods c ∧
+              ∀ (x : ℂ),
+                x ∈ periods ∧ IsAlgebraic (↥(K n)) x ↔ ∃! a, (a.sum fun v b => (algebraMap k ℂ) b * value c ↑v) = x) ∧
+        (∀ (n : ℕ),
+            2 < n → Algebra.trdeg k ↥(reducedField n) = ↑(r n) ∧ Algebra.trdeg k ↥(K n) = ↑(1 + n.totient / 2)) ∧
+          (∀ (p : GammaProduct), Module.finrank ↥Article.F ↥(↥Article.F)⟮p.value⟯ = p.weight.den) ∧
+            (∀ {ι : Type} (p : ι → GammaProduct),
+                (Function.Injective fun i => Int.fract (p i).weight) →
+                  LinearIndependent ↥Article.F fun i => (p i).value) ∧
+              (C.U → Function.Bijective ⇑(Units.map ↑(algebraMap k ↥periods)))
+GammaPeriods.Article.Catalogue.dimension {C : Article.Catalogue} (o : C.O) (u : C.U) (S : Article.DiagramSum)
+  (hs : S ∈ C.diagrams) :
+  Algebra.trdeg k ↥(adjoin k (Set.range (entries S.R.P))) =
+    Monodromy.Zariski.dimension (Monodromy.scalar Monodromy.bridge S.R.π)
+GammaPeriods.Article.EffectiveFacts.units {C : Article.Catalogue} (R : Article.EffectiveFacts C) (o : C.O)
+  (T : Article.ArithmeticFacts C) (u : C.U) :
+  (∀ (x : ↥periods), IsUnit x ↔ ∃ a, a ≠ 0 ∧ (algebraMap k ↥periods) a = x) ∧ Nonempty (kˣ ≃* (↥periods)ˣ)
+GammaPeriods.Article.ComparisonFacts.substitution {I : Type} {C : Article.Catalogue} (R : Article.ComparisonFacts C)
+  (o : C.O) (N : ℕ) [NeZero N] [Fact (2 < N)] [Fintype I] (x : I → ℂ) (hx : ∀ (i : I), x i ∈ periods) :
+  ∃ S ∈ C.diagrams,
+    ∃ B,
+      C.curve N S B ∧
+        ∃ G,
+          (∀ (h : U N) (t : ℂˣ), (G h).act t ∈ Monodromy.Zariski.matrices (Monodromy.scalar Monodromy.bridge S.ρ)) ∧
+            have g := ordered (fun h => ⇑(G h).act) Finset.univ.toList;
+            g 1 = 1 ∧
+              (∀ (t : Torus (U N)), Preserves k (entries S.M) (entries (g t * S.M))) ∧
+                (∀ (a : Fermat.Idx N) (t : Torus (U N)),
+                    ((g t).mulVec fun l => (algebraMap k ℂ) (B.forms.V.v a l)) =
+                      (monomial fun h => B.forms.p h a) t • fun l => (algebraMap k ℂ) (B.forms.V.v a l)) ∧
+                  ∀ (i : I),
+                    ∃ f,
+                      (MvPolynomial.aeval (entries S.M)) f = x i ∧
+                        Regular fun t => (MvPolynomial.aeval (entries (g t * S.M))) f
+GammaPeriods.Article.ComparisonFacts.any_choice {C : Article.Catalogue} (R : Article.ComparisonFacts C) (o : C.O)
+  {N : ℕ} [NeZero N] [Fact (2 < N)] (T : Article.CMFacts N) {c : Weights.Char N} (h : realizes c) : Main periods c
+GammaPeriods.Tower.action_on_all {P : Subalgebra k ℂ} (H : GammaTowerInput P) :
+  ∃ Φ,
+    ∀ (σ : Gal(↥(Tower.allGamma P)/↥(Fr P))) (n : Level) (a : ℕ),
+      0 < a → a < ↑n → ∃ v, ↑v = G (↑a / ↑↑n) ∧ ↑(σ v) = ↑↑(↑(Φ σ) n) ^ a * G (↑a / ↑↑n)
+GammaPeriods.Tower.compat {P : Subalgebra k ℂ} (H : GammaTowerInput P) {n m : Level} (h : ↑n ∣ ↑m)
+  (σ : Gal(↥(Tower.L P n)/↥(Fr P))) (τ : Gal(↥(Tower.L P m)/↥(Fr P))) :
+  (Tower.inc P n).comp ↑σ = ((Tower.inc P m).comp ↑τ).comp (inclusion ⋯) ↔
+    ↑↑((Tower.chi H n) σ) = ↑↑((Tower.chi H m) τ) ^ (↑m / ↑n)
+GammaPeriods.Weights.Main.unique_expansion {N : ℕ} [Fact (2 < N)] {P : Subalgebra k ℂ} {c : Weights.Char N}
+  (H : Main P c) (x : ℂ) : x ∈ P ∧ IsAlgebraic (↥(K N)) x ↔ ∃! a, (a.sum fun v b => (algebraMap k ℂ) b * value c ↑v) = x
+GammaPeriods.Weights.saturated (N : ℕ) : Pullback.Saturated (D N)
+GammaPeriods.Paper.theorem_1_1 (C : Geometry periods) (O : C.Orbit) : First periods
+GammaPeriods.Paper.theorem_1_2 (C : Geometry periods) (O : C.Orbit) (N : ℕ) [Fact (2 < N)] : ∃ c, Main periods c
+GammaPeriods.Paper.proposition_7_1 {C : Geometry periods} (S : Paper.UnitGeometry C) (O : C.Orbit) (U : Paper.Upper C)
+  (x : ↥periods) : IsUnit x ↔ ∃ a, a ≠ 0 ∧ (algebraMap k ↥periods) a = x
+GammaPeriods.Realization.Inputs.first (D : Realization.Inputs) (o : D.O) : First periods
+GammaPeriods.Realization.Inputs.second (D : Realization.Inputs) (o : D.O) (n : ℕ) [NeZero n] [Fact (2 < n)] :
+  (∃ c, Main periods c) ∧ Algebra.trdeg k ↥(reducedField n) = ↑(r n) ∧ Algebra.trdeg k ↥(K n) = ↑(1 + n.totient / 2)
+GammaPeriods.Realization.Inputs.unit_iff (D : Realization.Inputs) (W : D.WeightsAtGoodPlace) (o : D.O) (u : D.U)
+  (x : ↥periods) : IsUnit x ↔ ∃ a, a ≠ 0 ∧ (algebraMap k ↥periods) a = x
+GammaPeriods.Fermat.Input.first (C : Fermat.Input) (O : C.Orbit) : First periods
+GammaPeriods.Fermat.Systems.first (C : Fermat.Systems) (o : C.O) : First periods
+GammaPeriods.Fermat.Systems.necessary {N : ℕ} [NeZero N] (C : Fermat.Systems) (o : C.O) [Fact (2 < N)]
+  {c : Weights.Char N} (r : realizes c) : Fermat.Necessary periods c
+GammaPeriods.Fermat.Systems.second {N : ℕ} [NeZero N] (C : Fermat.Systems) (o : C.O) [Fact (2 < N)]
+  (h : Fermat.TypePeriods N) : ∃ c, Main periods c
+GammaPeriods.Fermat.second_of_level {N : ℕ} [NeZero N] [Fact (2 < N)] (hn : N ∈ Fermat.betaLevels) (C : Fermat.Systems)
+  (o : C.O) : ∃ c, Main periods c
+GammaPeriods.Fermat.typePeriods_of_level {N : ℕ} [NeZero N] (hn : N ∈ Fermat.betaLevels) : Fermat.TypePeriods N
+GammaPeriods.Distribution.upper {n : ℕ} [NeZero n] (hn : 1 < n) : Algebra.trdeg k ↥(reducedField n) ≤ ↑(r n)
+GammaPeriods.Distribution.algebraic_of_zero {n : ℕ} [NeZero n] {b : ℚ} {m : ℕ → ℚ} (h : profile b m = 0) :
+  IsAlgebraic ℚ (A n b m)
+GammaPeriods.gamma_fourteen : Real.Gamma (1 / 14) * Real.Gamma (9 / 14) * Real.Gamma (11 / 14) = 4 * Real.pi ^ (3 / 2)
+structure GammaPeriods.First (P : Subalgebra k ℂ) : Prop
+number of parameters: 1
+fields:
+  GammaPeriods.First.ring_eq : ∀ (x : ℂ), x ∈ P ∧ IsAlgebraic (↥k⟮↑Real.pi⟯) x ↔ x ∈ k[↑Real.pi]
+  GammaPeriods.First.field_eq : ∀ (x : ℂ), x ∈ Fr P ∧ IsAlgebraic (↥k⟮↑Real.pi⟯) x ↔ x ∈ k⟮↑Real.pi⟯
+  GammaPeriods.First.inv : (↑Real.pi)⁻¹ ∉ P
+  GammaPeriods.First.sqrt : ↑√Real.pi ∉ Fr P
+  GammaPeriods.First.degree : ∀ {N a : ℕ},
+      0 < a → a < N → a.Coprime N → Module.finrank ↥(Fr P) ↥(↥(Fr P))⟮gamma N a⟯ = N
+  GammaPeriods.First.galois : IsGalois ↥(Fr P) ↥(Tower.allGamma P)
+  GammaPeriods.First.group : Nonempty (Gal(↥(Tower.allGamma P)/↥(Fr P)) ≃* ↥(Tower.limit P))
+constructor:
+  GammaPeriods.First.mk {P : Subalgebra k ℂ}
+    (ring_eq : ∀ (x : ℂ), x ∈ P ∧ IsAlgebraic (↥k⟮↑Real.pi⟯) x ↔ x ∈ k[↑Real.pi])
+    (field_eq : ∀ (x : ℂ), x ∈ Fr P ∧ IsAlgebraic (↥k⟮↑Real.pi⟯) x ↔ x ∈ k⟮↑Real.pi⟯) (inv : (↑Real.pi)⁻¹ ∉ P)
+    (sqrt : ↑√Real.pi ∉ Fr P)
+    (degree : ∀ {N a : ℕ}, 0 < a → a < N → a.Coprime N → Module.finrank ↥(Fr P) ↥(↥(Fr P))⟮gamma N a⟯ = N)
+    (galois : IsGalois ↥(Fr P) ↥(Tower.allGamma P))
+    (group : Nonempty (Gal(↥(Tower.allGamma P)/↥(Fr P)) ≃* ↥(Tower.limit P))) : First P
+structure GammaPeriods.Weights.Main {N : ℕ} [Fact (2 < N)] (P : Subalgebra k ℂ) (c : Weights.Char N) : Prop
+number of parameters: 4
+fields:
+  GammaPeriods.Weights.Main.reps : realizes c
+  GammaPeriods.Weights.Main.field_eq : ∀ (x : ℂ), x ∈ Fr P ∧ IsAlgebraic (↥(K N)) x ↔ x ∈ genField k c
+  GammaPeriods.Weights.Main.ring_eq : ∀ (x : ℂ), x ∈ P ∧ IsAlgebraic (↥(K N)) x ↔ x ∈ (coneEval k c (positive N)).range
+  GammaPeriods.Weights.Main.pure : genField k c = adjoin k (Set.range (generators c))
+  GammaPeriods.Weights.Main.indep : AlgebraicIndependent k (generators c)
+  GammaPeriods.Weights.Main.degree : Algebra.trdeg k ↥(genField k c) = ↑(1 + N.totient / 2)
+  GammaPeriods.Weights.Main.direct : Function.Injective ⇑(coneEval k c (positive N))
+  GammaPeriods.Weights.Main.equiv : Nonempty (AddMonoidAlgebra k ↥(Dplus N) ≃ₐ[k] ↥(coneEval k c (positive N)).range)
+  GammaPeriods.Weights.Main.field_iff : ∀ (b : ℚ) (m : ℕ → ℚ), A N b m ∈ Fr P ↔ integral (profile b m)
+  GammaPeriods.Weights.Main.ring_iff : ∀ (b : ℚ) (m : ℕ → ℚ), A N b m ∈ P ↔ effective (profile b m)
+  GammaPeriods.Weights.Main.congr : ∀ (b : ℤ) (m : ℕ → ℤ), (A N ↑b fun a => ↑(m a)) ∈ Fr P ↔ ↑N ∣ S N m
+constructor:
+  GammaPeriods.Weights.Main.mk {N : ℕ} [Fact (2 < N)] {P : Subalgebra k ℂ} {c : Weights.Char N} (reps : realizes c)
+    (field_eq : ∀ (x : ℂ), x ∈ Fr P ∧ IsAlgebraic (↥(K N)) x ↔ x ∈ genField k c)
+    (ring_eq : ∀ (x : ℂ), x ∈ P ∧ IsAlgebraic (↥(K N)) x ↔ x ∈ (coneEval k c (positive N)).range)
+    (pure : genField k c = adjoin k (Set.range (generators c))) (indep : AlgebraicIndependent k (generators c))
+    (degree : Algebra.trdeg k ↥(genField k c) = ↑(1 + N.totient / 2))
+    (direct : Function.Injective ⇑(coneEval k c (positive N)))
+    (equiv : Nonempty (AddMonoidAlgebra k ↥(Dplus N) ≃ₐ[k] ↥(coneEval k c (positive N)).range))
+    (field_iff : ∀ (b : ℚ) (m : ℕ → ℚ), A N b m ∈ Fr P ↔ integral (profile b m))
+    (ring_iff : ∀ (b : ℚ) (m : ℕ → ℚ), A N b m ∈ P ↔ effective (profile b m))
+    (congr : ∀ (b : ℤ) (m : ℕ → ℤ), (A N ↑b fun a => ↑(m a)) ∈ Fr P ↔ ↑N ∣ S N m) : Main P c
+structure GammaPeriods.Fermat.Systems : Type 1
+number of parameters: 0
+fields:
+  GammaPeriods.Fermat.Systems.absolute : Absolute → Prop
+  GammaPeriods.Fermat.Systems.present : ∀ (N : ℕ) [inst : NeZero N] [Fact (2 < N)] (x : Bool → ℂ),
+      (∀ (i : Bool), x i ∈ periods) → ∃ S, self.absolute S.A
+constructor:
+  GammaPeriods.Fermat.Systems.mk (absolute : Absolute → Prop)
+    (present :
+      ∀ (N : ℕ) [inst : NeZero N] [Fact (2 < N)] (x : Bool → ℂ), (∀ (i : Bool), x i ∈ periods) → ∃ S, absolute S.A) :
+    Fermat.Systems
+def GammaPeriods.Fermat.TypePeriods : (N : ℕ) → [NeZero N] → Prop :=
+fun N [NeZero N] => ∀ (v : ↥(D N)), isType ↑v → ∃ y ∈ periods, y ≠ 0 ∧ (Distribution.analytic N).radical y ((embed N) v)
+def GammaPeriods.Absolute.O : Absolute → Prop :=
+fun A => ∀ g ∈ A.G, Preserves k (entries A.M) (entries (g * A.M))
+def GammaPeriods.Absolute.U : Absolute → Prop :=
+fun A => Algebra.trdeg k ↥(adjoin k (Set.range (entries A.M))) ≤ Algebra.trdeg ℂ ↥A.coordRing
+GammaPeriods.Transport.Twists.specialize {Γ L : Type} [Monoid Γ] [Field L] (T : Transport.Twists Γ L) {ι : Type}
+  (d : ι → ℕ) (b : ι → L) (s : Finset ι) (a : ι → L) (h : ∀ (g : Γ), ∑ i ∈ s, a i * T.twist (d i) (b i) g = 0) (t : L) :
+  ∑ i ∈ s, a i * (t ^ d i * b i) = 0
+GammaPeriods.Transport.Twists.onKernel {J : Type} [Fintype J] [DecidableEq J] {Γ L Q : Type} [Group Γ] [Field L]
+  [Group Q] [Finite Q] (T : Transport.Twists Γ L) (D : Transport.Split J L) (ρ : Γ →* Matrix J J L)
+  (h : T.Diagonalizes D ⇑ρ) (e : L ≃+* ℂ) {G : Submonoid (Matrix J J ℂ)} (π : Γ →* Q)
+  (hm : ∀ (g : Γ), π g = 1 → InHull G ((ρ g).map ⇑e)) (t : ℂˣ) : InHull G ((D.complex e).act t)
+GammaPeriods.ColumnSystem.motion {I R : Type} [Fintype I] [DecidableEq I] {x : Bool → ℂ} {y : R → ℂ} {w : R → I → ℤ}
+  (S : ColumnSystem x y w) (O : S.A.O) :
+  ∃ b,
+    (∀ (i : Bool), (atOne k) (b i) = x i) ∧
+      (∀ (i : Bool), ∀ v ∈ (b i).coeff.support, 0 ≤ v) ∧
+        ∀ (t : Torus I),
+          Preserves k (Sum.elim x y) (Sum.elim (fun i => (evalT t) (b i)) fun r => y r * (monomial (w r)) t)
+GammaPeriods.Realization.CycleInputs.first (C : Realization.CycleInputs) (o : C.O) : First periods
+GammaPeriods.Realization.CycleInputs.necessary {N : ℕ} [NeZero N] [Fact (2 < N)] (C : Realization.CycleInputs) (o : C.O)
+  {c : Weights.Char N} (r : realizes c) : Fermat.Necessary periods c
+GammaPeriods.Realization.CycleInputs.second {N : ℕ} [NeZero N] [Fact (2 < N)] (C : Realization.CycleInputs) (o : C.O)
+  (h : Fermat.TypePeriods N) : ∃ c, Main periods c
+GammaPeriods.Fermat.field_of_level {N : ℕ} [NeZero N] [Fact (2 < N)] (hn : N ∈ Fermat.fieldLevels)
+  (C : Realization.CycleInputs) (o : C.O) : ∃ c, Fermat.FieldConclusion c
+GammaPeriods.Fermat.field_sufficient {N : ℕ} [NeZero N] [Fact (2 < N)] (hn : N ∈ Fermat.fieldLevels) (b : ℚ) (m : ℕ → ℚ)
+  (w : integral (profile b m)) : A N b m ∈ Fr periods
+GammaPeriods.Fermat.JointMotion.congr {N : ℕ} [NeZero N] [Fact (2 < N)] (H : Fermat.JointMotion periods N) (b : ℤ)
+  (m : ℕ → ℤ) : (A N ↑b fun a => ↑(m a)) ∈ Fr periods ↔ ↑N ∣ S N m
+GammaPeriods.Fermat.second_of_cycles {N : ℕ} [NeZero N] [Fact (2 < N)] (hn : N ∈ Fermat.betaLevels)
+  (C : Realization.CycleInputs) (o : C.O) : ∃ c, Main periods c
+structure GammaPeriods.Transport.Twists (Γ L : Type) [Monoid Γ] [Field L] : Type
+number of parameters: 4
+fields:
+  GammaPeriods.Transport.Twists.σ : Γ →* L ≃+* L
+  GammaPeriods.Transport.Twists.χ : Γ →* Lˣ
+  GammaPeriods.Transport.Twists.fixed : ∀ (g h : Γ), (self.σ g) ↑(self.χ h) = ↑(self.χ h)
+  GammaPeriods.Transport.Twists.separate : ∀ (n m : ℕ),
+      n ≠ m → ∀ (a : L), (∀ (g : Γ), (self.σ g) a * ↑(self.χ g) ^ n = a * ↑(self.χ g) ^ m) → a = 0
+constructor:
+  GammaPeriods.Transport.Twists.mk {Γ L : Type} [Monoid Γ] [Field L] (σ : Γ →* L ≃+* L) (χ : Γ →* Lˣ)
+    (fixed : ∀ (g h : Γ), (σ g) ↑(χ h) = ↑(χ h))
+    (separate : ∀ (n m : ℕ), n ≠ m → ∀ (a : L), (∀ (g : Γ), (σ g) a * ↑(χ g) ^ n = a * ↑(χ g) ^ m) → a = 0) :
+    Transport.Twists Γ L
+structure GammaPeriods.Realization.Local (J : Type) [Fintype J] [DecidableEq J] (G : Submonoid (Matrix J J ℂ))
+  (e : ℂ_[2] ≃+* ℂ) : Type 1
+number of parameters: 5
+fields:
+  GammaPeriods.Realization.Local.Γ : Type
+  GammaPeriods.Realization.Local.group : Group self.Γ
+  GammaPeriods.Realization.Local.Q : Type
+  GammaPeriods.Realization.Local.grp : Group self.Q
+  GammaPeriods.Realization.Local.finite : Finite self.Q
+  GammaPeriods.Realization.Local.component : self.Γ →* self.Q
+  GammaPeriods.Realization.Local.T : Transport.Twists self.Γ ℂ_[2]
+  GammaPeriods.Realization.Local.ρ : self.Γ →* Matrix J J ℂ_[2]
+  GammaPeriods.Realization.Local.ht : Transport.Split J ℂ_[2]
+  GammaPeriods.Realization.Local.decompose : self.T.Diagonalizes self.ht ⇑self.ρ
+  GammaPeriods.Realization.Local.restriction : ∀ (g : self.Γ), self.component g = 1 → InHull G ((self.ρ g).map ⇑e)
+constructor:
+  GammaPeriods.Realization.Local.mk {J : Type} [Fintype J] [DecidableEq J] {G : Submonoid (Matrix J J ℂ)}
+    {e : ℂ_[2] ≃+* ℂ} (Γ : Type) [group : Group Γ] (Q : Type) [grp : Group Q] [finite : Finite Q] (component : Γ →* Q)
+    (T : Transport.Twists Γ ℂ_[2]) (ρ : Γ →* Matrix J J ℂ_[2]) (ht : Transport.Split J ℂ_[2])
+    (decompose : T.Diagonalizes ht ⇑ρ) (restriction : ∀ (g : Γ), component g = 1 → InHull G ((ρ g).map ⇑e)) :
+    Realization.Local J G e
+structure GammaPeriods.Realization.CycleData {N : ℕ} [NeZero N] {J : Type} [Fintype J] [DecidableEq J] {ζ : ℂ}
+  (hz : IsPrimitiveRoot ζ N) (M : Matrix J J ℂ) (D : U N → Grading J) (j : Fermat.Idx N) : Type
+number of parameters: 10
+fields:
+  GammaPeriods.Realization.CycleData.a : Pairing J
+  GammaPeriods.Realization.CycleData.integral : self.a.read (self.a.vector M) = Realization.cycleValue hz j
+  GammaPeriods.Realization.CycleData.degree : ∀ (h : U N),
+      (D h).homogeneous (self.a.vector M) (Realization.cycleIndex h j)
+constructor:
+  GammaPeriods.Realization.CycleData.mk {N : ℕ} [NeZero N] {J : Type} [Fintype J] [DecidableEq J] {ζ : ℂ}
+    {hz : IsPrimitiveRoot ζ N} {M : Matrix J J ℂ} {D : U N → Grading J} {j : Fermat.Idx N} (a : Pairing J)
+    (integral : a.read (a.vector M) = Realization.cycleValue hz j)
+    (degree : ∀ (h : U N), (D h).homogeneous (a.vector M) (Realization.cycleIndex h j)) : Realization.CycleData hz M D j
+structure GammaPeriods.Realization.CycleLevel (N : ℕ) [NeZero N] (x : Bool → ℂ) : Type 1
+number of parameters: 3
+parents:
+  GammaPeriods.Realization.CycleLevel.toPair : Realization.Pair x
+fields:
+  GammaPeriods.Realization.Pair.A : Absolute
+  GammaPeriods.Realization.Pair.J : Type
+  GammaPeriods.Realization.Pair.fin : Fintype self.J
+  GammaPeriods.Realization.Pair.dec : DecidableEq self.J
+  GammaPeriods.Realization.Pair.basis : SNC.Adapted self.A self.J
+  GammaPeriods.Realization.Pair.coefficients : Bool → self.J × self.J → k
+  GammaPeriods.Realization.Pair.compare : ∀ (i : Bool),
+      ∑ a, (algebraMap k ℂ) (self.coefficients i a) * entries self.basis.blocks.M a = x i
+  GammaPeriods.Realization.CycleLevel.ι : k →+* ℂ_[2]
+  GammaPeriods.Realization.CycleLevel.ζ : ℂ
+  GammaPeriods.Realization.CycleLevel.primitive : IsPrimitiveRoot self.ζ N
+  GammaPeriods.Realization.CycleLevel.place : U N → Realization.Local self.J self.G ⋯.choose
+  GammaPeriods.Realization.CycleLevel.cycles : (j : Fermat.Idx N) →
+      Realization.CycleData ⋯ self.M (fun h => (self.place h).ht.complex ⋯.choose) j
+constructor:
+  GammaPeriods.Realization.CycleLevel.mk {N : ℕ} [NeZero N] {x : Bool → ℂ} (toPair : Realization.Pair x)
+    (ι : k →+* ℂ_[2]) (ζ : ℂ) (primitive : IsPrimitiveRoot ζ N)
+    (place : U N → Realization.Local toPair.J toPair.G ⋯.choose)
+    (cycles :
+      (j : Fermat.Idx N) → Realization.CycleData primitive toPair.M (fun h => (place h).ht.complex ⋯.choose) j) :
+    Realization.CycleLevel N x
+field notation resolution order:
+  GammaPeriods.Realization.CycleLevel, GammaPeriods.Realization.Pair
+structure GammaPeriods.Realization.CycleInputs : Type 1
+number of parameters: 0
+fields:
+  GammaPeriods.Realization.CycleInputs.absolute : Absolute → Prop
+  GammaPeriods.Realization.CycleInputs.represent : ∀ (N : ℕ) [inst : NeZero N] [Fact (2 < N)] (x : Bool → ℂ),
+      (∀ (i : Bool), x i ∈ periods) → ∃ S, self.absolute S.A
+constructor:
+  GammaPeriods.Realization.CycleInputs.mk (absolute : Absolute → Prop)
+    (represent :
+      ∀ (N : ℕ) [inst : NeZero N] [Fact (2 < N)] (x : Bool → ℂ), (∀ (i : Bool), x i ∈ periods) → ∃ S, absolute S.A) :
+    Realization.CycleInputs
+structure GammaPeriods.Fermat.FieldConclusion {N : ℕ} [Fact (2 < N)] (c : Weights.Char N) : Prop
+number of parameters: 3
+parents:
+  GammaPeriods.Fermat.FieldConclusion.toNecessary : Fermat.Necessary periods c
+fields:
+  GammaPeriods.Fermat.Necessary.field : ∀ x ∈ Fr periods, IsAlgebraic (↥(K N)) x → x ∈ genField k c
+  GammaPeriods.Fermat.Necessary.ring : ∀ x ∈ periods, IsAlgebraic (↥(K N)) x → x ∈ (coneEval k c (positive N)).range
+  GammaPeriods.Fermat.Necessary.independent : AlgebraicIndependent k (generators c)
+  GammaPeriods.Fermat.Necessary.degree : Algebra.trdeg k ↥(genField k c) = ↑(1 + N.totient / 2)
+  GammaPeriods.Fermat.Necessary.direct : Function.Injective ⇑(coneEval k c (positive N))
+  GammaPeriods.Fermat.Necessary.field_test : ∀ (b : ℚ) (m : ℕ → ℚ), A N b m ∈ Fr periods → integral (profile b m)
+  GammaPeriods.Fermat.Necessary.ring_test : ∀ (b : ℚ) (m : ℕ → ℚ), A N b m ∈ periods → effective (profile b m)
+  GammaPeriods.Fermat.FieldConclusion.reps : realizes c
+  GammaPeriods.Fermat.FieldConclusion.field_eq : ∀ (x : ℂ), x ∈ Fr periods ∧ IsAlgebraic (↥(K N)) x ↔ x ∈ genField k c
+  GammaPeriods.Fermat.FieldConclusion.pure : genField k c = adjoin k (Set.range (generators c))
+  GammaPeriods.Fermat.FieldConclusion.field_iff : ∀ (b : ℚ) (m : ℕ → ℚ), A N b m ∈ Fr periods ↔ integral (profile b m)
+  GammaPeriods.Fermat.FieldConclusion.congr : ∀ (b : ℤ) (m : ℕ → ℤ), (A N ↑b fun a => ↑(m a)) ∈ Fr periods ↔ ↑N ∣ S N m
+constructor:
+  GammaPeriods.Fermat.FieldConclusion.mk {N : ℕ} [Fact (2 < N)] {c : Weights.Char N}
+    (toNecessary : Fermat.Necessary periods c) (reps : realizes c)
+    (field_eq : ∀ (x : ℂ), x ∈ Fr periods ∧ IsAlgebraic (↥(K N)) x ↔ x ∈ genField k c)
+    (pure : genField k c = adjoin k (Set.range (generators c)))
+    (field_iff : ∀ (b : ℚ) (m : ℕ → ℚ), A N b m ∈ Fr periods ↔ integral (profile b m))
+    (congr : ∀ (b : ℤ) (m : ℕ → ℤ), (A N ↑b fun a => ↑(m a)) ∈ Fr periods ↔ ↑N ∣ S N m) : Fermat.FieldConclusion c
+field notation resolution order:
+  GammaPeriods.Fermat.FieldConclusion, GammaPeriods.Fermat.Necessary
+def GammaPeriods.Fermat.fieldLevels : List ℕ :=
+have y :=
+  have y :=
+    have y := [48, 50, 54, 66, 70, 90];
+    38 :: 40 :: 42 :: 44 :: 45 :: y;
+  have y := 32 :: 33 :: 34 :: 35 :: 36 :: y;
+  25 :: 26 :: 27 :: 28 :: 30 :: y;
+have y :=
+  have y := 18 :: 19 :: 20 :: 21 :: 22 :: 24 :: y;
+  13 :: 14 :: 15 :: 16 :: 17 :: y;
+have y := 8 :: 9 :: 10 :: 11 :: 12 :: y;
+3 :: 4 :: 5 :: 6 :: 7 :: y
+def GammaPeriods.Fermat.betaLevels : List ℕ :=
+[3, 4, 5, 6, 7, 8, 9, 10, 12, 14, 15, 16, 18, 20, 22, 24, 30, 36, 42]
+GammaPeriods.Fermat.denominators (N : ℕ) (b : ℚ) (m : ℕ → ℚ) :
+  ∃ q, 0 < q ∧ b.den ∣ q ∧ ∀ a ∈ Finset.Ico 1 N, (m a).den ∣ q
+GammaPeriods.Fermat.carry_sum {N : ℕ} [NeZero N] (hn : 2 ≤ N) :
+  ∑ j ∈ Finset.Ico 1 (N - 1), betaWeight N j = N • column 1 - 1
+GammaPeriods.Fermat.betaMonomial.transform {N : ℕ} [NeZero N] {x : ℂ} {v : U N → ℚ} (H : Fermat.betaMonomial N x v) :
+  ∃ a d e,
+    x = (algebraMap k ℂ) ↑a * ∏ i, Fermat.scalar N i ^ d i ∧
+      (∀ (h : U N), v h = ↑(e h)) ∧
+        ∀ (t : Torus (U N)),
+          (algebraMap k ℂ) ↑a * ∏ i, (Fermat.scalar N i * (monomial (Fermat.weight N i)) t) ^ d i = x * (monomial e) t
+GammaPeriods.Article.ComparisonFacts.power_action {N : ℕ} [NeZero N] [Fact (2 < N)] {C : Article.Catalogue}
+  (R : Article.ComparisonFacts C) (o : C.O) :
+  ∃ S,
+    ∀ (q : ℕ) (b : ℚ) (m : ℕ → ℚ),
+      b.den ∣ q →
+        (∀ a ∈ Finset.Ico 1 N, (m a).den ∣ q) →
+          A N b m ^ (N * q) ∈ Article.F ∧
+            ∃ a d e,
+              A N b m ^ (N * q) = (algebraMap k ℂ) ↑a * ∏ i, Fermat.scalar N i ^ d i ∧
+                (∀ (h : U N), ↑(N * q) * profile b m h = ↑(e h)) ∧
+                  ∀ (t : Torus (U N)),
+                    Specialization.At (S.f t) (A N b m ^ (N * q)) (A N b m ^ (N * q) * (monomial e) t)
+GammaPeriods.Article.ComparisonFacts.finite_motion {I : Type} {C : Article.Catalogue} (R : Article.ComparisonFacts C)
+  (o : C.O) (N : ℕ) [NeZero N] [Fact (2 < N)] [Fintype I] (x : I → ℂ) (hx : ∀ (i : I), x i ∈ periods) :
+  ∃ b,
+    (∀ (i : I), (atOne k) (b i) = x i) ∧
+      (∀ (i : I), ∀ v ∈ (b i).coeff.support, 0 ≤ v) ∧
+        ∀ (t : Torus (U N)),
+          Preserves k (Sum.elim x (Fermat.scalar N))
+            (Sum.elim (fun i => (evalT t) (b i)) fun j => Fermat.scalar N j * (monomial (Fermat.weight N j)) t)
+GammaPeriods.Article.ComparisonFacts.scaling {I : Type} {C : Article.Catalogue} {N : ℕ} [NeZero N] [Fact (2 < N)]
+  {c : Weights.Char N} (R : Article.ComparisonFacts C) (o : C.O) (r : realizes c) [Fintype I] (x : I → ℂ)
+  (hx : ∀ (i : I), x i ∈ periods) :
+  ∃ T,
+    (∀ (i : I), ∃ u, ↑u = x i ∧ ∀ w ∈ (T.move u).coeff.support, 0 ≤ w) ∧
+      ∀ (v : ↥(D N)), ∃ a, ↑a = value c v ∧ T.move a = AddMonoidAlgebra.single (↑v) (value c v)
+GammaPeriods.Article.ComparisonFacts.rational_scaling {N : ℕ} {c : Weights.Char N} {J : Type} [NeZero N] [Fact (2 < N)]
+  {C : Article.Catalogue} (R : Article.ComparisonFacts C) (o : C.O) (r : realizes c) [Fintype J] (x : J → ℂ)
+  (hx : ∀ (i : J), x i ∈ Article.F) :
+  ∃ p q,
+    (∀ (i : J),
+        (∀ w ∈ (p i).coeff.support, 0 ≤ w) ∧
+          (∀ w ∈ (q i).coeff.support, 0 ≤ w) ∧ (atOne k) (q i) ≠ 0 ∧ x i = (atOne k) (p i) / (atOne k) (q i)) ∧
+      Preserves k (Sum.elim x (value c))
+        (Sum.elim (fun i => Pullback.j (p i) / Pullback.j (q i)) fun v =>
+          Pullback.j (AddMonoidAlgebra.single (↑v) (value c v)))

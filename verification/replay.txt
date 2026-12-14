@@ -1,0 +1,3 @@
+Compiler recursion helper excluded from replay: GammaPeriods.Fermat.covers._unsafe_rec
+Compiler recursion helper excluded from replay: GammaPeriods.Transport.Word.space._unsafe_rec
+PASS | replayed 144 modules | 5316 declarations | 5316 distinct names
